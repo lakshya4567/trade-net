@@ -45,3 +45,13 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Public pages (home, marketplace, listing, profile, policies) load through server functions in `src/lib/market.functions.ts`, which read with a signed-out client: they must work without a session so pages render for visitors and crawlers.
+- Signed-in pages live under `src/routes/_authenticated/` and read with the browser client under row-level security: the session exists only in the browser.
+- Anything that changes an offer, bid, trade, credit balance or admin-controlled record goes through a database function (`create_offer`, `respond_offer`, `place_bid`, `end_auction`, `confirm_transaction`, `admin_*`), never a direct table write: the rules and the audit trail must hold whatever the client sends.
+- Fees, penalties and limits are read from `platform_settings` and `categories.listing_fee`, never written into screens: they are policy the owner changes in the admin area.
+- Fee arithmetic lives in `src/lib/fees.ts` with tests in `src/test/fees.test.ts`.
+- Listing photos and avatars sit in private storage and are shown through signed links (`resolveImages` in `src/lib/listing-data.ts`): public buckets are blocked in this workspace.
+- Features that need an outside provider (payments, delivery, SMS, AI) are shown as "not available yet" until wired; never fake their result.

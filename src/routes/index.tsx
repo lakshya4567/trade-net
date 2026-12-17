@@ -79,14 +79,14 @@ function HeroExchange({ a, b }: { a: ListingWithImages | undefined; b: ListingWi
           <p className="text-sm text-muted-foreground">Owner's suggested value · {inr(a.suggested_value)}</p>
         </div>
       </div>
-      <div className="glass glass-sheen relative -mt-24 ml-auto w-[72%] overflow-hidden rounded-[2rem]">
+      <div className="glass glass-sheen relative -mt-8 ml-auto w-[72%] overflow-hidden rounded-[2rem]">
         <img src={b.images[0]} alt={b.title} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
         <div className="p-5">
           <p className="truncate font-semibold">{b.title}</p>
           <p className="text-sm text-muted-foreground">Owner's suggested value · {inr(b.suggested_value)}</p>
         </div>
       </div>
-      <div className="absolute left-1/2 top-[46%] flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow">
+      <div className="absolute left-1/2 top-[47%] flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow">
         <ArrowLeftRight className="size-7" aria-hidden="true" />
       </div>
       <Pill className="absolute -bottom-3 left-2 bg-background/90">Demonstration listings</Pill>
