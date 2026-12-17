@@ -14,7 +14,7 @@ const filtersSchema = z.object({
   sort: z.string().max(20).optional(),
   page: z.number().int().min(1).max(1000).optional(),
 });
-const idSchema = z.object({ id: z.string().uuid() });
+const idSchema = z.object({ id: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i) });
 
 export const getCategories = createServerFn({ method: "GET" }).handler(async () => fetchCategories());
 

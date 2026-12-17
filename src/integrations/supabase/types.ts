@@ -727,6 +727,7 @@ export type Database = {
       platform_settings: {
         Row: {
           description: string
+          is_public: boolean
           key: string
           updated_at: string
           updated_by: string | null
@@ -735,6 +736,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           description?: string
+          is_public?: boolean
           key: string
           updated_at?: string
           updated_by?: string | null
@@ -742,6 +744,7 @@ export type Database = {
         }
         Update: {
           description?: string
+          is_public?: boolean
           key?: string
           updated_at?: string
           updated_by?: string | null
@@ -1282,6 +1285,10 @@ export type Database = {
         Args: { _conversation: string }
         Returns: undefined
       }
+      my_business_registration_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       my_matches: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1352,6 +1359,7 @@ export type Database = {
         Args: { _action: string; _offer: string }
         Returns: string
       }
+      review_is_public: { Args: { _tx: string }; Returns: boolean }
       start_conversation: {
         Args: { _listing?: string; _other: string }
         Returns: string

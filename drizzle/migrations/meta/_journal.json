@@ -8,6 +8,27 @@
       "when": 1797514444743,
       "tag": "0000_tradenet_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797515097010,
+      "tag": "0001_tighten_public_read_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797515720529,
+      "tag": "0002_notifications_respect_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797515929112,
+      "tag": "0003_audit_category_changes",
+      "breakpoints": true
     }
   ]
 }
