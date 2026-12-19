@@ -29,6 +29,7 @@ function DashboardLayout() {
           <Link to="/dashboard/listings" className={LINK} activeProps={ACTIVE}>My listings</Link>
           <Link to="/dashboard/offers" className={LINK} activeProps={ACTIVE}>Offers</Link>
           <Link to="/dashboard/trades" className={LINK} activeProps={ACTIVE}>Trades</Link>
+          <Link to="/dashboard/chains" className={LINK} activeProps={ACTIVE}>Trade chains</Link>
           <Link to="/dashboard/auctions" className={LINK} activeProps={ACTIVE}>Auctions &amp; bids</Link>
           <Link to="/dashboard/wants" className={LINK} activeProps={ACTIVE}>Want list</Link>
           <Link to="/dashboard/saved" className={LINK} activeProps={ACTIVE}>Saved</Link>
