@@ -38,7 +38,7 @@ The application uses React, TypeScript, TanStack Start/Router, Supabase, and Lov
 
 The product includes accounts and profiles, marketplace listings, offers and counteroffers, trade confirmation, auctions and bids, messaging, notifications, reviews, want lists, Trade Credits, verification requests, disputes, reports, and administration. Some advanced workflows have database support but still need their complete user interface, scheduled execution, or external provider connection.
 
-See [roadmap.md](./roadmap.md) for the current implementation status.
+See [roadmap.md](./roadmap.md) for the current implementation status and [Lovable Cloud setup checklist](./docs/LOVABLE_CLOUD_SETUP.md) for the remaining secure backend and provider configuration.
 
 ## Development
 
