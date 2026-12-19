@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -13,6 +14,16 @@ function Notifications() {
   const { userId } = Route.useRouteContext();
   const router = useRouter();
   const queryClient = useQueryClient();
+  useEffect(() => {
+    const channel = supabase
+      .channel(`notifications:${userId}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` }, () => {
+        void queryClient.invalidateQueries({ queryKey: ["notifications", userId] });
+        void queryClient.invalidateQueries({ queryKey: ["unread-count"] });
+      })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [queryClient, userId]);
   const { data, isPending } = useQuery({
     queryKey: ["notifications", userId],
     queryFn: async () => {
