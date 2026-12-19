@@ -23,6 +23,9 @@ function publicClient() {
 
 /** Photo links must point at the address the browser can reach, not the server-side one. */
 function browserUrl(url: string): string {
+  // Lovable-hosted demo assets may be stored as root-relative paths in the database.
+  // Keep those requests on the Lovable asset host when TradeNet is deployed elsewhere.
+  if (url.startsWith("/__l5e/assets-v1/")) return `https://trade-tango-marketplace.lovable.app${url}`;
   const server = process.env["SUPABASE_URL"]?.replace(/\/+$/, "");
   const browser = String(import.meta.env["VITE_SUPABASE_URL"] ?? "").replace(/\/+$/, "");
   if (server && browser && server !== browser && url.startsWith(server)) return browser + url.slice(server.length);
