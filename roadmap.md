@@ -17,7 +17,7 @@
 - [ ] Delivery booking and tracking (needs a logistics provider such as Delhivery)
 - [ ] Phone verification by SMS
 - [ ] Image attachments in messages
-- [ ] Live message updates (messages currently refresh every few seconds)
+- [x] Live message updates (Supabase Realtime subscriptions; falls back to query refresh after events)
 - [ ] Email notifications
 - [ ] Team members and permissions for business accounts
 - [ ] Automatic closing of auctions when their time runs out (the seller ends them for now)
