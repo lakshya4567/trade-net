@@ -27,7 +27,7 @@ export async function resolveImages<T extends { listing_images: ImageRef[] }>(
     const images = row.listing_images
       .toSorted((a, b) => a.sort_order - b.sort_order)
       .flatMap((image) => {
-        if (image.url) return [image.url];
+        if (image.url) return [rewrite(image.url)];
         const url = image.path ? signed.get(image.path) : undefined;
         return url ? [url] : [];
       });
