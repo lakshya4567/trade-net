@@ -102,10 +102,10 @@ function TradeChains() {
     onError: (error) => toast.error(errorMessage(error)),
   });
 
-  const listingOwners = useMemo(() => new Map(listings.map((item) => [item.id, item.owner_id])), [listings]);
+  const listingOwners = useMemo(() => listings.reduce((map, item) => { map.set(item.id, item.owner_id); return map; }, new Map<string, string | null>()), [listings]);
   const selectedIds = legs.map((leg) => leg.listingId).filter(Boolean);
   const updateLeg = (index: number, patch: Partial<LegDraft>) => setLegs((current) => current.map((leg, i) => i === index ? { ...leg, ...patch } : leg));
-  const personName = (id: string) => people.find((person) => person.id === id)?.display_name ?? "TradeNet member";
+  const personName = (id: string) => id === userId ? "You" : people.find((person) => person.id === id)?.display_name ?? "TradeNet member";
 
   return (
     <div className="space-y-8">
