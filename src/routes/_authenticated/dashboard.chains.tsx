@@ -68,8 +68,8 @@ function TradeChains() {
       const clean = legs.filter((leg) => leg.listingId && leg.receiverId);
       if (clean.length < 3) throw new Error("Add at least three exchanges.");
       if (clean.length !== legs.length) throw new Error("Complete every exchange row or remove it.");
-      const payload = clean.map((leg) => ({ listing: leg.listingId, receiver: leg.receiverId }));
-      const { data, error } = await supabase.rpc("create_chain", { _title: title.trim(), _note: note.trim(), _legs: payload as unknown as Json });
+      const payload: Json = clean.map((leg) => ({ listing: leg.listingId, receiver: leg.receiverId }));
+      const { data, error } = await supabase.rpc("create_chain", { _title: title.trim(), _note: note.trim(), _legs: payload });
       if (error) throw new Error(error.message);
       return data;
     },
