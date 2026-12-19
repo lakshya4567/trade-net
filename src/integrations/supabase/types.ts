@@ -320,6 +320,89 @@ export type Database = {
           },
         ]
       }
+      default_cases: {
+        Row: {
+          admin_note: string | null
+          agreed_value: number
+          appeal_decided_at: string | null
+          appeal_note: string | null
+          appeal_text: string | null
+          appealed_at: string | null
+          bidder_id: string
+          created_at: string
+          decided_at: string | null
+          details: string | null
+          id: string
+          min_percent: number
+          penalty_amount: number | null
+          penalty_percent: number | null
+          reported_by: string
+          status: string
+          transaction_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          agreed_value: number
+          appeal_decided_at?: string | null
+          appeal_note?: string | null
+          appeal_text?: string | null
+          appealed_at?: string | null
+          bidder_id: string
+          created_at?: string
+          decided_at?: string | null
+          details?: string | null
+          id?: string
+          min_percent: number
+          penalty_amount?: number | null
+          penalty_percent?: number | null
+          reported_by: string
+          status?: string
+          transaction_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          agreed_value?: number
+          appeal_decided_at?: string | null
+          appeal_note?: string | null
+          appeal_text?: string | null
+          appealed_at?: string | null
+          bidder_id?: string
+          created_at?: string
+          decided_at?: string | null
+          details?: string | null
+          id?: string
+          min_percent?: number
+          penalty_amount?: number | null
+          penalty_percent?: number | null
+          reported_by?: string
+          status?: string
+          transaction_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "default_cases_bidder_id_fkey"
+            columns: ["bidder_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "default_cases_reported_by_fkey"
+            columns: ["reported_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "default_cases_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: true
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       disputes: {
         Row: {
           created_at: string
@@ -364,6 +447,34 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      lenders: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          min_asset_value: number
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          min_asset_value?: number
+          name: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          min_asset_value?: number
+          name?: string
+        }
+        Relationships: []
       }
       listing_images: {
         Row: {
@@ -418,7 +529,9 @@ export type Database = {
           condition: Database["public"]["Enums"]["item_condition"]
           created_at: string
           description: string
+          ended_notice_at: string | null
           expires_at: string
+          expiry_notice_at: string | null
           id: string
           is_demo: boolean
           kind: Database["public"]["Enums"]["listing_kind"]
@@ -451,7 +564,9 @@ export type Database = {
           condition?: Database["public"]["Enums"]["item_condition"]
           created_at?: string
           description?: string
+          ended_notice_at?: string | null
           expires_at?: string
+          expiry_notice_at?: string | null
           id?: string
           is_demo?: boolean
           kind?: Database["public"]["Enums"]["listing_kind"]
@@ -483,7 +598,9 @@ export type Database = {
           condition?: Database["public"]["Enums"]["item_condition"]
           created_at?: string
           description?: string
+          ended_notice_at?: string | null
           expires_at?: string
+          expiry_notice_at?: string | null
           id?: string
           is_demo?: boolean
           kind?: Database["public"]["Enums"]["listing_kind"]
@@ -523,8 +640,74 @@ export type Database = {
           },
         ]
       }
+      loan_applications: {
+        Row: {
+          created_at: string
+          decision_note: string | null
+          documents_required: string[]
+          id: string
+          lender_id: string
+          lender_valuation: number | null
+          listing_id: string
+          requested_amount: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision_note?: string | null
+          documents_required?: string[]
+          id?: string
+          lender_id: string
+          lender_valuation?: number | null
+          listing_id: string
+          requested_amount: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          decision_note?: string | null
+          documents_required?: string[]
+          id?: string
+          lender_id?: string
+          lender_valuation?: number | null
+          listing_id?: string
+          requested_amount?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loan_applications_lender_id_fkey"
+            columns: ["lender_id"]
+            isOneToOne: false
+            referencedRelation: "lenders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_applications_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_applications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       messages: {
         Row: {
+          attachment_path: string | null
           body: string
           conversation_id: string
           created_at: string
@@ -534,6 +717,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attachment_path?: string | null
           body: string
           conversation_id: string
           created_at?: string
@@ -542,6 +726,7 @@ export type Database = {
           sender_id?: string
         }
         Update: {
+          attachment_path?: string | null
           body?: string
           conversation_id?: string
           created_at?: string
@@ -720,6 +905,125 @@ export type Database = {
             columns: ["parent_offer_id"]
             isOneToOne: false
             referencedRelation: "offers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_events: {
+        Row: {
+          event_id: string
+          event_type: string | null
+          id: string
+          payload: NonNullable<Json>
+          payment_id: string | null
+          provider: string
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          event_type?: string | null
+          id?: string
+          payload?: NonNullable<Json>
+          payment_id?: string | null
+          provider: string
+          received_at?: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string | null
+          id?: string
+          payload?: NonNullable<Json>
+          payment_id?: string | null
+          provider?: string
+          received_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_events_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          confirmed_at: string | null
+          created_at: string
+          currency: string
+          failure_reason: string | null
+          id: string
+          listing_id: string | null
+          provider: string | null
+          provider_reference: string | null
+          purpose: string
+          receipt_number: string | null
+          refund_status: string
+          status: string
+          transaction_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          confirmed_at?: string | null
+          created_at?: string
+          currency?: string
+          failure_reason?: string | null
+          id?: string
+          listing_id?: string | null
+          provider?: string | null
+          provider_reference?: string | null
+          purpose: string
+          receipt_number?: string | null
+          refund_status?: string
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          confirmed_at?: string | null
+          created_at?: string
+          currency?: string
+          failure_reason?: string | null
+          id?: string
+          listing_id?: string | null
+          provider?: string | null
+          provider_reference?: string | null
+          purpose?: string
+          receipt_number?: string | null
+          refund_status?: string
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -992,6 +1296,152 @@ export type Database = {
           },
         ]
       }
+      trade_chain_legs: {
+        Row: {
+          chain_id: string
+          giver_id: string
+          id: string
+          listing_id: string
+          position: number
+          receiver_id: string
+          transaction_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          chain_id: string
+          giver_id: string
+          id?: string
+          listing_id: string
+          position: number
+          receiver_id: string
+          transaction_id?: string | null
+        }
+        Update: {
+          chain_id?: string
+          giver_id?: string
+          id?: string
+          listing_id?: string
+          position?: number
+          receiver_id?: string
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_chain_legs_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: false
+            referencedRelation: "trade_chains"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trade_chain_legs_giver_id_fkey"
+            columns: ["giver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trade_chain_legs_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trade_chain_legs_receiver_id_fkey"
+            columns: ["receiver_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trade_chain_legs_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trade_chain_members: {
+        Row: {
+          chain_id: string
+          responded_at: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chain_id: string
+          responded_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          chain_id?: string
+          responded_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_chain_members_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: false
+            referencedRelation: "trade_chains"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trade_chain_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trade_chains: {
+        Row: {
+          created_at: string
+          creator_id: string
+          id: string
+          note: string | null
+          status: string
+          status_reason: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          creator_id: string
+          id?: string
+          note?: string | null
+          status?: string
+          status_reason?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          id?: string
+          note?: string | null
+          status?: string
+          status_reason?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trade_chains_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transaction_items: {
         Row: {
           giver_id: string
@@ -1035,6 +1485,7 @@ export type Database = {
           bid_id: string | null
           cancel_reason: string | null
           cancelled_by: string | null
+          chain_id: string | null
           completed_at: string | null
           created_at: string
           fee_percent: number
@@ -1055,6 +1506,7 @@ export type Database = {
           bid_id?: string | null
           cancel_reason?: string | null
           cancelled_by?: string | null
+          chain_id?: string | null
           completed_at?: string | null
           created_at?: string
           fee_percent?: number
@@ -1074,6 +1526,7 @@ export type Database = {
           bid_id?: string | null
           cancel_reason?: string | null
           cancelled_by?: string | null
+          chain_id?: string | null
           completed_at?: string | null
           created_at?: string
           fee_percent?: number
@@ -1091,6 +1544,13 @@ export type Database = {
             columns: ["bid_id"]
             isOneToOne: false
             referencedRelation: "bids"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transactions_chain_id_fkey"
+            columns: ["chain_id"]
+            isOneToOne: false
+            referencedRelation: "trade_chains"
             referencedColumns: ["id"]
           },
           {
@@ -1168,32 +1628,41 @@ export type Database = {
       want_list_items: {
         Row: {
           category_id: string | null
+          city: string | null
           created_at: string
           id: string
           is_active: boolean
           max_value: number | null
           notes: string | null
+          notify: boolean
+          preferred_method: string | null
           title: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
           category_id?: string | null
+          city?: string | null
           created_at?: string
           id?: string
           is_active?: boolean
           max_value?: number | null
           notes?: string | null
+          notify?: boolean
+          preferred_method?: string | null
           title: string
           user_id?: string
         }
         Update: {
           category_id?: string | null
+          city?: string | null
           created_at?: string
           id?: string
           is_active?: boolean
           max_value?: number | null
           notes?: string | null
+          notify?: boolean
+          preferred_method?: string | null
           title?: string
           user_id?: string
         }
@@ -1215,6 +1684,15 @@ export type Database = {
       admin_adjust_credits: {
         Args: { _delta: number; _reason: string; _user: string }
         Returns: number
+      }
+      admin_decide_default: {
+        Args: {
+          _case: string
+          _decision: string
+          _note: string
+          _percent: number
+        }
+        Returns: undefined
       }
       admin_resolve_report: {
         Args: { _note: string; _report: string; _status: string }
@@ -1249,6 +1727,11 @@ export type Database = {
         Args: { _key: string; _value: Json }
         Returns: undefined
       }
+      appeal_default: {
+        Args: { _case: string; _text: string }
+        Returns: undefined
+      }
+      cancel_chain: { Args: { _chain: string }; Returns: undefined }
       cancel_transaction: {
         Args: { _reason: string; _tx: string }
         Returns: undefined
@@ -1258,6 +1741,10 @@ export type Database = {
         Returns: undefined
       }
       confirm_transaction: { Args: { _tx: string }; Returns: string }
+      create_chain: {
+        Args: { _legs: Json; _note: string; _title: string }
+        Returns: string
+      }
       create_offer: {
         Args: {
           _cash: number
@@ -1289,6 +1776,16 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      my_chain_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
+      my_match_scores: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          listing_id: string
+          score: number
+          want_id: string
+          want_title: string
+        }[]
+      }
       my_matches: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1307,7 +1804,9 @@ export type Database = {
           condition: Database["public"]["Enums"]["item_condition"]
           created_at: string
           description: string
+          ended_notice_at: string | null
           expires_at: string
+          expiry_notice_at: string | null
           id: string
           is_demo: boolean
           kind: Database["public"]["Enums"]["listing_kind"]
@@ -1354,15 +1853,44 @@ export type Database = {
         Args: { _tx: string }
         Returns: undefined
       }
+      report_bid_default: {
+        Args: { _details: string; _tx: string }
+        Returns: string
+      }
       require_admin: { Args: Record<PropertyKey, never>; Returns: string }
+      respond_chain: {
+        Args: { _accept: boolean; _chain: string }
+        Returns: string
+      }
       respond_offer: {
         Args: { _action: string; _offer: string }
         Returns: string
       }
       review_is_public: { Args: { _tx: string }; Returns: boolean }
+      run_listing_maintenance: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       start_conversation: {
         Args: { _listing?: string; _other: string }
         Returns: string
+      }
+      submit_loan_application: {
+        Args: { _amount: number; _lender: string; _listing: string }
+        Returns: string
+      }
+      want_fit: {
+        Args: {
+          l: Omit<
+            Database["public"]["Tables"]["listings"]["Row"],
+            Database["public"]["Tables"]["listings"]["ComputedFields"]
+          >
+          w: Omit<
+            Database["public"]["Tables"]["want_list_items"]["Row"],
+            Database["public"]["Tables"]["want_list_items"]["ComputedFields"]
+          >
+        }
+        Returns: number
       }
     }
     Enums: {
