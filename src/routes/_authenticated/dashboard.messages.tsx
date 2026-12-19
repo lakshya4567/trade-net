@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, CheckCheck, Send } from "lucide-react";
+import { Check, CheckCheck, ImagePlus, Send } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
   const queryClient = useQueryClient();
   const [body, setBody] = useState("");
   const end = useRef<HTMLDivElement>(null);
+  const photoInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const channel = supabase
       .channel(`messages:${conversationId}`)
@@ -38,7 +39,11 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
     queryFn: async () => {
       const { data, error } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at").limit(500);
       if (error) throw new Error(error.message);
-      return data;
+      return Promise.all(data.map(async (message) => {
+        if (!message.attachment_path) return { ...message, attachmentUrl: null };
+        const { data: signed } = await supabase.storage.from("message-attachments").createSignedUrl(message.attachment_path, 3600);
+        return { ...message, attachmentUrl: signed?.signedUrl ?? null };
+      }));
     },
   });
   const count = messages?.length ?? 0;
@@ -59,6 +64,29 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
     },
     onError: (error) => toast.error(errorMessage(error)),
   });
+  const sendPhoto = useMutation({
+    mutationFn: async (file: File) => {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG, or WebP image.");
+      if (file.size > 5 * 1024 * 1024) throw new Error("Images must be 5 MB or smaller.");
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-100) || "photo";
+      const path = `${conversationId}/${userId}/${crypto.randomUUID()}-${safeName}`;
+      const { error: uploadError } = await supabase.storage.from("message-attachments").upload(path, file, { contentType: file.type, upsert: false });
+      if (uploadError) throw new Error(uploadError.message);
+      const { error } = await supabase.from("messages").insert({ conversation_id: conversationId, sender_id: userId, body: body.trim() || "Photo attachment", attachment_path: path });
+      if (error) {
+        await supabase.storage.from("message-attachments").remove([path]);
+        throw new Error(error.message);
+      }
+    },
+    onSuccess: async () => {
+      setBody("");
+      if (photoInput.current) photoInput.current.value = "";
+      await queryClient.invalidateQueries({ queryKey: ["messages", conversationId] });
+      await queryClient.invalidateQueries({ queryKey: ["conversations"] });
+      toast.success("Photo sent.");
+    },
+    onError: (error) => toast.error(errorMessage(error)),
+  });
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const text = body.trim();
@@ -75,6 +103,7 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
             <div key={message.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
               <div className={cn("max-w-[80%] rounded-3xl px-4 py-2.5", mine ? "bg-primary text-primary-foreground" : "bg-foreground/8")}>
                 <p className="whitespace-pre-line break-words">{message.body}</p>
+                {message.attachment_path ? (message.attachmentUrl ? <a href={message.attachmentUrl} target="_blank" rel="noreferrer" className="mt-2 block"><img src={message.attachmentUrl} alt="Message attachment" loading="lazy" className="max-h-64 max-w-full rounded-xl object-contain" /></a> : <p className="mt-2 text-xs opacity-70">Photo unavailable</p>) : null}
                 <p className={cn("mt-1 flex items-center justify-end gap-1 text-xs", mine ? "text-primary-foreground/70" : "text-muted-foreground")}>
                   {dateTime(message.created_at)}
                   {mine ? (message.read_at ? <CheckCheck className="size-3.5" aria-label="Read" /> : <Check className="size-3.5" aria-label="Sent" />) : null}
@@ -85,11 +114,13 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
         })}
         <div ref={end} />
       </div>
-      <form onSubmit={submit} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-border p-4">
+      <form onSubmit={submit} className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2 border-t border-border p-4">
         <Input value={body} onChange={(event) => setBody(event.target.value)} maxLength={4000} placeholder="Write a message" aria-label="Message" />
+        <input ref={photoInput} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label="Choose a photo" onChange={(event) => { const file = event.target.files?.[0]; if (file) sendPhoto.mutate(file); }} />
+        <Button type="button" variant="glass" size="icon" aria-label="Attach photo" disabled={sendPhoto.isPending} onClick={() => photoInput.current?.click()}><ImagePlus /></Button>
         <Button type="submit" size="icon" aria-label="Send message" disabled={send.isPending || !body.trim()}><Send /></Button>
       </form>
-      <p className="px-4 pb-3 text-xs text-muted-foreground">Photo attachments are not available yet.</p>
+      <p className="px-4 pb-3 text-xs text-muted-foreground">Photos: JPG, PNG, or WebP · maximum 5 MB. Attachments are private to conversation members.</p>
     </div>
   );
 }
