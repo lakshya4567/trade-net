@@ -13,14 +13,15 @@
 
 ## Later stages (need user input or a provider)
 - [ ] AI help for listings (photo recognition, titles, value estimates, search, offer help)
-- [ ] Online payments and real fee charging (needs a payment provider)
+- [ ] Online payments and real fee charging (payment records exist; a payment provider, verified webhooks, and checkout flow are still required)
 - [ ] Delivery booking and tracking (needs a logistics provider such as Delhivery)
 - [ ] Phone verification by SMS
-- [ ] Image attachments in messages
-- [x] Live message updates (Supabase Realtime subscriptions; falls back to query refresh after events)
+- [ ] Image attachments in messages (database column and storage access policies exist; bucket setup and upload/download UI remain)
+- [x] Live message updates (Supabase Realtime subscriptions)
+- [x] Live notification updates (Supabase Realtime subscriptions)
 - [ ] Email notifications
 - [ ] Team members and permissions for business accounts
-- [ ] Automatic closing of auctions when their time runs out (the seller ends them for now)
-- [ ] Trade chains (linked exchanges across several members)
-- [ ] Asset-backed loans (Girvi) connector — stays off until lenders and legal terms exist
+- [ ] Automatic auction finalisation when time runs out (database maintenance can detect ended auctions; a trusted scheduled runner and seller decision flow still need wiring)
+- [ ] Trade chains (database schema and secure RPC workflows exist; member-facing creation, invitation, and review screens remain)
+- [ ] Asset-backed loans (Girvi) connector — application tables exist but the feature stays off until lenders, legal terms, and operational safeguards exist)
 - [ ] Make the owner's account an admin once they have signed up
