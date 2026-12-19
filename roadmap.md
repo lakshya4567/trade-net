@@ -11,7 +11,7 @@
 - [x] Trade Credits balance and ledger
 - [x] Admin area, reports, disputes, verification requests
 
-## Later stages (need user input or a provider)
+## Remaining and provider-dependent work
 - [ ] AI help for listings (photo recognition, titles, value estimates, search, offer help)
 - [ ] Online payments and real fee charging (payment records exist; a payment provider, verified webhooks, and checkout flow are still required)
 - [ ] Delivery booking and tracking (needs a logistics provider such as Delhivery)
@@ -23,5 +23,5 @@
 - [ ] Team members and permissions for business accounts
 - [ ] Automatic auction finalisation when time runs out (database maintenance can detect ended auctions; a trusted scheduled runner and seller decision flow still need wiring)
 - [ ] Trade chains (database schema and secure RPC workflows exist; member-facing creation, invitation, and review screens remain)
-- [ ] Asset-backed loans (Girvi) connector — application tables exist but the feature stays off until lenders, legal terms, and operational safeguards exist)
+- [ ] Asset-backed loans (Girvi) connector — application tables exist but the feature stays off until lenders, legal terms, and operational safeguards exist
 - [ ] Make the owner's account an admin once they have signed up
