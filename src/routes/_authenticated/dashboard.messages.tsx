@@ -23,9 +23,18 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
   const queryClient = useQueryClient();
   const [body, setBody] = useState("");
   const end = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const channel = supabase
+      .channel(`messages:${conversationId}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "messages", filter: `conversation_id=eq.${conversationId}` }, () => {
+        void queryClient.invalidateQueries({ queryKey: ["messages", conversationId] });
+        void queryClient.invalidateQueries({ queryKey: ["conversations"] });
+      })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [conversationId, queryClient]);
   const { data: messages } = useQuery({
     queryKey: ["messages", conversationId],
-    refetchInterval: 5000,
     queryFn: async () => {
       const { data, error } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at").limit(500);
       if (error) throw new Error(error.message);
@@ -88,9 +97,18 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
 function Messages() {
   const { c } = Route.useSearch();
   const { userId } = Route.useRouteContext();
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    const channel = supabase
+      .channel(`conversation-updates:${userId}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, () => {
+        void queryClient.invalidateQueries({ queryKey: ["conversations", userId] });
+      })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [queryClient, userId]);
   const { data: conversations, isPending } = useQuery({
     queryKey: ["conversations", userId],
-    refetchInterval: 15000,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("conversations").select("*").or(`user_a.eq.${userId},user_b.eq.${userId}`).order("last_message_at", { ascending: false }).limit(100);
