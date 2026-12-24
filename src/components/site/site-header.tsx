@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, Menu, Plus, Search } from "lucide-react";
+import { Bell, Menu, Plus, Search, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useIsAdmin } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import {
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { initials } from "@/lib/format";
 import { Logo } from "./logo";
+import { MarketplaceAIAssistant } from "./marketplace-ai-assistant";
 
 const NAV_LINK = "rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:text-foreground";
 const ACTIVE = { className: "text-foreground bg-foreground/8" };
@@ -35,6 +36,7 @@ function useSignOut() {
 function SearchBox({ onDone }: { onDone?: () => void }) {
   const navigate = useNavigate();
   const [text, setText] = useState("");
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const q = text.trim();
@@ -42,16 +44,22 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
     onDone?.();
   };
   return (
-    <form onSubmit={submit} role="search" className="relative w-full">
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-      <Input
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-        placeholder="Search cameras, furniture, machines…"
-        aria-label="Search the marketplace"
-        className="h-10 rounded-full pl-10"
-      />
-    </form>
+    <>
+      <form onSubmit={submit} role="search" className="relative w-full">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+        <Input
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          placeholder="Search cameras, furniture, machines…"
+          aria-label="Search the marketplace"
+          className="h-10 rounded-full pl-10 pr-12"
+        />
+        <Button type="button" variant="ghost" size="icon" onClick={() => setAssistantOpen(true)} aria-label="Ask TradeNet AI" title="Ask TradeNet AI" className="absolute right-1 top-1/2 size-8 -translate-y-1/2 rounded-full text-primary hover:bg-primary/10">
+          <Sparkles className="size-4" />
+        </Button>
+      </form>
+      <MarketplaceAIAssistant open={assistantOpen} onOpenChange={setAssistantOpen} />
+    </>
   );
 }
 
