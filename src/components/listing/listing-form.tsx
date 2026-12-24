@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ImagePlus, X } from "lucide-react";
+import { AiListingHelper } from "@/components/listing/ai-listing-helper";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -205,9 +206,26 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           ) : null}
         </div>
         <p className="text-sm text-muted-foreground">Up to {MAX_PHOTOS} photos, JPEG, PNG or WebP, 5 MB each. The first photo is the cover.</p>
-        <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
-          AI help for recognising the item, suggesting a title and estimating value is not available yet. Fill in the details yourself for now.
-        </p>
+        {!editing ? (
+          <AiListingHelper
+            categories={parents}
+            onApply={(file, suggestion) => {
+              setFiles((current) => [...current, { file, preview: URL.createObjectURL(file) }]);
+              setTitle(suggestion.title);
+              setDescription(suggestion.description);
+              if (suggestion.brand) setBrand(suggestion.brand);
+              if (suggestion.model) setModel(suggestion.model);
+              const match = parents.find((entry) => entry.name.toLowerCase() === suggestion.category?.toLowerCase());
+              if (match) {
+                setCategoryId(match.id);
+                setSubcategoryId(NONE);
+              }
+              if (suggestion.missingDetails.length) {
+                toast.info(`Please confirm: ${suggestion.missingDetails.join(" · ")}`);
+              }
+            }}
+          />
+        ) : null}
       </section>
 
       <section className="space-y-4">
