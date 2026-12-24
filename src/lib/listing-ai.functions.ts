@@ -9,12 +9,12 @@ const listingSuggestionSchema = z.object({
 });
 
 const suggestionOutputSchema = z.object({
-  title: z.string().max(120),
-  description: z.string().max(1200),
-  category: z.string().max(80).nullable(),
-  brand: z.string().max(80).nullable(),
-  model: z.string().max(80).nullable(),
-  missingDetails: z.array(z.string().max(120)).max(6),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  category: z.string().nullable().optional(),
+  brand: z.string().nullable().optional(),
+  model: z.string().nullable().optional(),
+  missingDetails: z.union([z.array(z.unknown()), z.string()]).optional(),
 });
 
 export const suggestListingDetails = createServerFn({ method: "POST" })
@@ -33,7 +33,7 @@ export const suggestListingDetails = createServerFn({ method: "POST" })
             parts: [
               { text: `You are helping create a useful, accurate marketplace product listing. Identify the actual product, not just what the photo looks like.
 
-Return only JSON with keys: title, description, category, brand, model, missingDetails.
+Return one JSON object with keys: title, description, category, brand, model, missingDetails.
 Use a category only from this exact list: ${data.categories.join(", ")}.
 
 IDENTIFICATION:
@@ -51,7 +51,8 @@ PRODUCT DETAILS:
 - Separate model-known product information from the specific item's unverified condition. Never claim this particular item is working, tested, genuine, complete, or defect-free unless the seller confirms it.
 - Do not guess the item's age, condition, defects, included accessories, authenticity, or market value.
 - Use a category only from the supplied list. If it cannot be determined, return null and ask for clarification.
-- Keep the title concise and description informative. Do not include a price.` },
+- Keep the title concise and description informative. Do not include a price.
+- Always include all six keys. Use null for unknown category, brand, or model, and [] for missingDetails when there are no questions.` },
               { inline_data: { mime_type: data.mimeType, data: data.imageBase64 } },
             ],
           }],
@@ -69,10 +70,50 @@ PRODUCT DETAILS:
     const payload = await response.json() as {
       candidates?: { content?: { parts?: { text?: string }[] } }[];
     };
-    const text = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("");
-    if (!text) throw new Error("AI returned an empty suggestion. Please try another photo.");
+    const responseText = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("").trim();
+    if (!responseText) throw new Error("AI returned an empty suggestion. Please try another photo.");
 
-    const parsed = suggestionOutputSchema.safeParse(JSON.parse(text));
-    if (!parsed.success) throw new Error("AI returned an incomplete suggestion. Please try again.");
-    return parsed.data;
+    const jsonText = responseText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    let raw: unknown;
+    try {
+      raw = JSON.parse(jsonText);
+    } catch {
+      console.error("Gemini listing suggestion returned invalid JSON:", responseText.slice(0, 500));
+      throw new Error("AI returned an unreadable suggestion. Please try again with a clearer photo.");
+    }
+
+    const parsed = suggestionOutputSchema.safeParse(raw);
+    if (!parsed.success) {
+      console.error("Gemini listing suggestion had an unexpected structure:", parsed.error.flatten());
+      throw new Error("AI returned an unexpected suggestion. Please try again.");
+    }
+
+    const value = parsed.data;
+    const title = value.title?.trim().slice(0, 120) || "Product listing";
+    const description = value.description?.trim().slice(0, 1200) || "Add a description of the product, its features, and what the buyer should know.";
+    const requestedCategory = value.category?.trim().toLocaleLowerCase();
+    const category = requestedCategory
+      ? data.categories.find((item) => item.toLocaleLowerCase() === requestedCategory) ?? null
+      : null;
+    const brand = value.brand?.trim().slice(0, 80) || null;
+    const model = value.model?.trim().slice(0, 80) || null;
+    const missingDetails = (Array.isArray(value.missingDetails)
+      ? value.missingDetails.filter((item): item is string => typeof item === "string")
+      : typeof value.missingDetails === "string" ? [value.missingDetails] : [])
+      .map((item) => item.trim().slice(0, 120))
+      .filter(Boolean)
+      .slice(0, 6);
+
+    if (title === "Product listing") missingDetails.unshift("Confirm the product name.");
+    if (description.startsWith("Add a description")) missingDetails.push("Add the product's main features and details.");
+    if (!category) missingDetails.push("Choose the correct listing category.");
+    
+    return {
+      title,
+      description,
+      category,
+      brand,
+      model,
+      missingDetails: [...new Set(missingDetails)].slice(0, 6),
+    };
   });
