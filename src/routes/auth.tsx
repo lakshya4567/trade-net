@@ -1,9 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,18 +48,12 @@ function GoogleLogo() {
   );
 }
 
-async function social(provider: "google" | "lovable") {
-  if (provider === "google") {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + "/auth" },
-    });
-    if (error) toast.error(errorMessage(error));
-    return;
-  }
-
-  const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
-  if (result.error) toast.error(errorMessage(result.error));
+async function social() {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + "/auth" },
+  });
+  if (error) toast.error(errorMessage(error));
 }
 
 function AuthPage() {
@@ -140,16 +132,12 @@ function AuthPage() {
           <div className="mt-6 space-y-3">
             <button
               type="button"
-              onClick={() => void social("google")}
+              onClick={() => void social()}
               className="flex h-11 w-full items-center justify-center gap-[10px] rounded-full border border-[#8E918F] bg-[#131314] px-3 text-sm font-medium text-[#E3E3E3] transition-opacity hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               <GoogleLogo />
               Continue with Google
             </button>
-            <Button type="button" variant="outline" className="h-11 w-full" onClick={() => void social("lovable")}>
-              <LovableMark className="size-[18px]" />
-              Continue with Lovable
-            </Button>
             <div className="flex items-center gap-3 pt-2 text-sm text-muted-foreground">
               <span className="h-px flex-1 bg-border" />
               or use email
