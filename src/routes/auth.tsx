@@ -51,6 +51,15 @@ function GoogleLogo() {
 }
 
 async function social(provider: "google" | "lovable") {
+  if (provider === "google") {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin + "/auth" },
+    });
+    if (error) toast.error(errorMessage(error));
+    return;
+  }
+
   const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
   if (result.error) toast.error(errorMessage(result.error));
 }
