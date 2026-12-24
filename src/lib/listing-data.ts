@@ -8,6 +8,9 @@ export type ListingWithImages = ListingRow & { images: string[] };
 export const LISTING_SELECT = "*, listing_images(path, url, sort_order)";
 export const PAGE_SIZE = 12;
 const SIGNED_URL_SECONDS = 60 * 60 * 24;
+const normalizeImageUrl = (url: string) =>
+  url.replace("https://trade-tango-marketplace.lovable.app", "https://tradenet-app.lovable.app")
+    .replace("http://trade-tango-marketplace.lovable.app", "https://tradenet-app.lovable.app");
 
 /** Turns stored photo references into URLs a browser can load, keeping the photo order. */
 export async function resolveImages<T extends { listing_images: ImageRef[] }>(
@@ -20,14 +23,14 @@ export async function resolveImages<T extends { listing_images: ImageRef[] }>(
   if (paths.length > 0) {
     const { data } = await client.storage.from("listing-images").createSignedUrls(paths, SIGNED_URL_SECONDS);
     for (const entry of data ?? []) {
-      if (entry.path && entry.signedUrl) signed.set(entry.path, rewrite(entry.signedUrl));
+      if (entry.path && entry.signedUrl) signed.set(entry.path, rewrite(normalizeImageUrl(entry.signedUrl)));
     }
   }
   return rows.map((row) => {
     const images = row.listing_images
       .toSorted((a, b) => a.sort_order - b.sort_order)
       .flatMap((image) => {
-        if (image.url) return [rewrite(image.url)];
+        if (image.url) return [rewrite(normalizeImageUrl(image.url))];
         const url = image.path ? signed.get(image.path) : undefined;
         return url ? [url] : [];
       });
