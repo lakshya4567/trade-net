@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { env } from "node:process";
 import { z } from "zod";
 
 const listingSuggestionSchema = z.object({
@@ -19,7 +20,7 @@ const suggestionOutputSchema = z.object({
 export const suggestListingDetails = createServerFn({ method: "POST" })
   .inputValidator((data) => listingSuggestionSchema.parse(data))
   .handler(async ({ data }) => {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) throw new Error("AI listing help is not configured yet. Add GEMINI_API_KEY to the server environment.");
 
     const response = await fetch(
