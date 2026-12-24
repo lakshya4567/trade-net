@@ -13,7 +13,7 @@ const normalizeImageUrl = (url: string) =>
     .replace("http://trade-tango-marketplace.lovable.app", "https://tradenet-app.lovable.app");
 
 /** Turns stored photo references into URLs a browser can load, keeping the photo order. */
-export async function resolveImages<T extends { listing_images: ImageRef[] }>(
+export async function resolveImages<T extends { listing_images: ImageRef[]; is_demo: boolean }>(
   client: SupabaseClient<Database>,
   rows: T[],
   rewrite: (url: string) => string = (url) => url,
@@ -30,7 +30,9 @@ export async function resolveImages<T extends { listing_images: ImageRef[] }>(
     const images = row.listing_images
       .toSorted((a, b) => a.sort_order - b.sort_order)
       .flatMap((image) => {
-        if (image.url) return [rewrite(normalizeImageUrl(image.url))];
+        // Demo listings use the TradeNet Lovable asset host. Real listings use
+        // files stored in this project's Supabase Storage bucket only.
+        if (row.is_demo && image.url) return [rewrite(normalizeImageUrl(image.url))];
         const url = image.path ? signed.get(image.path) : undefined;
         return url ? [url] : [];
       });
