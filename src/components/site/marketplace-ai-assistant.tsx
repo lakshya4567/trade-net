@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Bot, LoaderCircle, Send, Sparkles, X } from "lucide-react";
+import { Bot, LoaderCircle, Send, Sparkles } from "lucide-react";
 import { askMarketplaceAssistant } from "@/lib/marketplace-assistant.functions";
 import { ListingCard } from "@/components/listing/listing-card";
 import { Button } from "@/components/ui/button";
