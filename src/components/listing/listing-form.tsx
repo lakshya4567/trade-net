@@ -206,7 +206,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           ) : null}
         </div>
         <p className="text-sm text-muted-foreground">Up to {MAX_PHOTOS} photos, JPEG, PNG or WebP, 5 MB each. The first photo is the cover.</p>
-        {!editing ? (
+        {!editing && kept.length + files.length < MAX_PHOTOS ? (
           <AiListingHelper
             categories={parents}
             onApply={(file, suggestion) => {
