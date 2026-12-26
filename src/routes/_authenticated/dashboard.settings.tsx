@@ -152,7 +152,7 @@ function Settings() {
           <h2 className="mt-2 text-2xl font-semibold">Choose your theme</h2>
           <p className="mt-2 text-sm text-muted-foreground">Your choice is saved on this device and can be changed any time.</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <button type="button" onClick={() => setTheme("classic")} aria-pressed={theme === "classic"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "classic" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
             <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-white/10">
               <span className="w-2/3 bg-[#090909]" />
@@ -170,6 +170,16 @@ function Settings() {
             <span className="block font-semibold">Midnight Obsidian</span>
             <span className="mt-1 block text-sm text-muted-foreground">Champagne gold, graphite glass and ivory</span>
             <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "obsidian" ? "✓ Currently active" : "Switch to Obsidian"}</span>
+          </button>
+          <button type="button" onClick={() => setTheme("sky")} aria-pressed={theme === "sky"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "sky" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
+            <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-slate-300/40">
+              <span className="w-1/3 bg-[#F8FAFC]" />
+              <span className="w-1/3 bg-[#E0F2FE]" />
+              <span className="flex-1 bg-[#38BDF8]" />
+            </span>
+            <span className="block font-semibold">Sky Blue</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Crisp off-white, soft blue surfaces and sky-blue accents</span>
+            <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "sky" ? "✓ Currently active" : "Switch to Sky Blue"}</span>
           </button>
         </div>
       </section>
