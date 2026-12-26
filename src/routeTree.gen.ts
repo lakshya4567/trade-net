@@ -35,6 +35,7 @@ import { Route as AuthenticatedDashboardTradesRouteImport } from './routes/_auth
 import { Route as AuthenticatedDashboardVerificationRouteImport } from './routes/_authenticated/dashboard.verification'
 import { Route as AuthenticatedDashboardWantsRouteImport } from './routes/_authenticated/dashboard.wants'
 import { Route as AuthenticatedTradeIdRouteImport } from './routes/_authenticated/trade.$id'
+import { Route as AuthenticatedCheckoutIdRouteImport } from './routes/_authenticated/checkout.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -178,6 +179,11 @@ const AuthenticatedTradeIdRoute = AuthenticatedTradeIdRouteImport.update({
   path: '/trade/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCheckoutIdRoute = AuthenticatedCheckoutIdRouteImport.update({
+  id: '/checkout/$id',
+  path: '/checkout/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -204,6 +210,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/verification': typeof AuthenticatedDashboardVerificationRoute
   '/dashboard/wants': typeof AuthenticatedDashboardWantsRoute
   '/trade/$id': typeof AuthenticatedTradeIdRoute
+  '/checkout/$id': typeof AuthenticatedCheckoutIdRoute
+  '/checkout/$id': typeof AuthenticatedCheckoutIdRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
 }
 export interface FileRoutesByTo {
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/verification': typeof AuthenticatedDashboardVerificationRoute
   '/_authenticated/dashboard/wants': typeof AuthenticatedDashboardWantsRoute
   '/_authenticated/trade/$id': typeof AuthenticatedTradeIdRoute
+  '/_authenticated/checkout/$id': typeof AuthenticatedCheckoutIdRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -589,6 +598,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
   AuthenticatedSellRoute: typeof AuthenticatedSellRoute
   AuthenticatedTradeIdRoute: typeof AuthenticatedTradeIdRoute
+  AuthenticatedCheckoutIdRoute: typeof AuthenticatedCheckoutIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -596,6 +606,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
   AuthenticatedSellRoute: AuthenticatedSellRoute,
   AuthenticatedTradeIdRoute: AuthenticatedTradeIdRoute,
+  AuthenticatedCheckoutIdRoute: AuthenticatedCheckoutIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
