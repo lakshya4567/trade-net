@@ -155,7 +155,7 @@ function Marketplace() {
 
   return (
     <PageShell>
-      <PageTitle eyebrow="Marketplace" title="Find something worth trading for" intro="Every listing shows the trading methods its owner accepts." />
+      <div className="motion-enter"><PageTitle eyebrow="Discover · Exchange · Collect" title="Find something worth trading for" intro="Explore a more considered marketplace. Every listing shows the trading methods its owner accepts." /></div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside>
@@ -163,7 +163,7 @@ function Marketplace() {
             <SlidersHorizontal />
             Filters{activeCount ? ` (${activeCount})` : ""}
           </Button>
-          <div className={cn("glass mt-4 space-y-6 rounded-3xl p-6 lg:mt-0 lg:block", showFilters ? "block" : "hidden")}>
+          <div className={cn("glass glass-sheen mt-4 space-y-6 rounded-3xl p-6 lg:mt-0 lg:block", showFilters ? "block" : "hidden")}>
             <form onSubmit={applyText} className="space-y-4">
               <label className="block space-y-2">
                 <span className="text-sm font-semibold">Keyword</span>
