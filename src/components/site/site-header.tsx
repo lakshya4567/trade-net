@@ -19,7 +19,7 @@ import { initials } from "@/lib/format";
 import { Logo } from "./logo";
 import { MarketplaceAIAssistant } from "./marketplace-ai-assistant";
 
-const NAV_LINK = "rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:text-foreground";
+const NAV_LINK = "rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-muted-foreground transition-all duration-300 hover:bg-foreground/5 hover:text-foreground";
 const ACTIVE = { className: "text-foreground bg-foreground/8" };
 
 function useSignOut() {
@@ -111,6 +111,7 @@ function AccountMenu({ userId, email }: { userId: string; email: string }) {
           <DropdownMenuItem asChild><Link to="/dashboard/listings">My listings</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link to="/dashboard/offers">Offers</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link to="/dashboard/messages">Messages</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link to="/dashboard/settings">Settings &amp; appearance</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link to="/u/$id" params={{ id: userId }}>Public profile</Link></DropdownMenuItem>
           {isAdmin ? <DropdownMenuItem asChild><Link to="/admin">Admin area</Link></DropdownMenuItem> : null}
           <DropdownMenuSeparator />
@@ -128,7 +129,7 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/75 backdrop-blur-xl">
+    <header className="glass glass-sheen sticky top-0 z-40 border-x-0 border-t-0 border-b border-border bg-background/70 shadow-[0_12px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-5 py-3.5 sm:px-8">
         <Link to="/" aria-label="TradeNet home" className="shrink-0 rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
           <Logo />
@@ -172,6 +173,7 @@ export function SiteHeader() {
                   {user ? (
                     <>
                       <Link to="/dashboard" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">Dashboard</Link>
+                      <Link to="/dashboard/settings" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">Settings &amp; appearance</Link>
                       <button type="button" onClick={() => { close(); void signOut(); }} className="rounded-xl px-3 py-2.5 text-left hover:bg-foreground/5">
                         Sign out
                       </button>
