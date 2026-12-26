@@ -165,13 +165,15 @@
 
 @utility glass-sheen {
   position: relative;
+  isolation: isolate;
   &::after {
     content: "";
     position: absolute;
+    z-index: -1;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(140deg, color-mix(in oklab, var(--foreground) 9%, transparent), transparent 38%);
+    background: linear-gradient(140deg, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 38%);
   }
 }
 
