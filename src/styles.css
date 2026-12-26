@@ -287,20 +287,20 @@ html[data-theme="obsidian"] .lift:hover {
 /* Sky Blue — bright, legible light theme with blue-tinted surfaces. */
 html[data-theme="sky"] {
   color-scheme: light;
-  --background: #F8FAFC;
+  --background: #F0F9FF;
   --foreground: #0F172A;
-  --card: #E0F2FE;
+  --card: #F0F9FF;
   --card-foreground: #0F172A;
-  --popover: #F8FAFC;
+  --popover: #F0F9FF;
   --popover-foreground: #0F172A;
   --primary: #38BDF8;
   --primary-foreground: #0F172A;
   --gold: #0284C7;
-  --secondary: #E0F2FE;
+  --secondary: #BAE6FD;
   --secondary-foreground: #0F172A;
-  --muted: #E0F2FE;
+  --muted: #BAE6FD;
   --muted-foreground: #334155;
-  --accent: #E0F2FE;
+  --accent: #BAE6FD;
   --accent-foreground: #0F172A;
   --destructive: #B91C1C;
   --destructive-foreground: #FFFFFF;
@@ -313,7 +313,7 @@ html[data-theme="sky"] {
   --chart-3: #0F172A;
   --chart-4: #0EA5E9;
   --chart-5: #7DD3FC;
-  --sidebar: #E0F2FE;
+  --sidebar: #D6EEFC;
   --sidebar-foreground: #0F172A;
   --sidebar-primary: #0284C7;
   --sidebar-primary-foreground: #FFFFFF;
@@ -327,14 +327,14 @@ html[data-theme="sky"] {
   --brand-accent: #0284C7;
 }
 html[data-theme="sky"] body {
-  background-color: #F8FAFC;
+  background-color: #E0F2FE;
   background-image:
     radial-gradient(58rem 34rem at 92% -12rem, rgb(56 189 248 / 17%), transparent 70%),
-    radial-gradient(44rem 30rem at -12rem 34%, rgb(224 242 254 / 85%), transparent 72%);
+    radial-gradient(44rem 30rem at -12rem 34%, rgb(186 230 253 / 72%), transparent 72%);
   color: #0F172A;
 }
 html[data-theme="sky"] .glass {
-  background: linear-gradient(145deg, rgb(224 242 254 / 94%), rgb(224 242 254 / 76%));
+  background: linear-gradient(145deg, rgb(240 249 255 / 96%), rgb(224 242 254 / 88%));
   border-color: rgb(2 132 199 / 18%);
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
@@ -353,7 +353,7 @@ html[data-theme="sky"] .lift:hover {
   box-shadow: 0 22px 56px -38px rgb(2 132 199 / 35%);
 }
 html[data-theme="sky"] header {
-  background: rgb(248 250 252 / 88%);
+  background: rgb(224 242 254 / 94%);
   border-color: #BAE6FD;
   box-shadow: 0 12px 36px -30px rgb(15 23 42 / 24%);
 }
