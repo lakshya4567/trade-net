@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardLayout,
 });
 
-const LINK = "shrink-0 rounded-full px-4 py-2 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:text-foreground lg:rounded-xl";
+const LINK = "shrink-0 rounded-full px-4 py-2 text-[0.95rem] font-medium text-muted-foreground transition-all duration-300 hover:bg-foreground/5 hover:text-foreground lg:rounded-xl";
 const ACTIVE = { className: "bg-primary/12 text-primary hover:text-primary" };
 const EXACT = { exact: true };
 
@@ -24,7 +24,7 @@ function DashboardLayout() {
   return (
     <PageShell>
       <div className="grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <nav aria-label="Dashboard" className="-mx-5 flex gap-1 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+        <nav aria-label="Dashboard" className="glass glass-sheen -mx-5 flex gap-1 overflow-x-auto rounded-2xl px-3 py-3 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-3">
           <Link to="/dashboard" className={LINK} activeProps={ACTIVE} activeOptions={EXACT}>Overview</Link>
           <Link to="/dashboard/listings" className={LINK} activeProps={ACTIVE}>My listings</Link>
           <Link to="/dashboard/offers" className={LINK} activeProps={ACTIVE}>Offers</Link>
