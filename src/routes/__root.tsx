@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/hooks/use-auth";
+import { ThemeProvider } from "@/components/site/theme-provider";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -139,6 +140,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
       <AuthProvider>
         <div className="flex min-h-screen flex-col">
           <a
@@ -156,6 +158,7 @@ function RootComponent() {
         </div>
         <Toaster position="top-center" theme="dark" richColors />
       </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
