@@ -1,16 +1,43 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownLeft, ArrowUpRight, Gift, LockKeyhole, Sparkles, Wallet } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { dateTime } from "@/lib/format";
+import { dateTime, errorMessage } from "@/lib/format";
 import { useCreditBalance } from "@/lib/my-data";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/_authenticated/dashboard/credits")({ component: Credits });
 
 function Credits() {
   const { userId } = Route.useRouteContext();
+  const queryClient = useQueryClient();
   const balance = useCreditBalance(userId);
+  const [amount, setAmount] = useState("100");
+  const [savedAmount, setSavedAmount] = useState<number | null>(null);
+  const [showDemoStep, setShowDemoStep] = useState(false);
+  const claimDemoCredits = useMutation({
+    mutationFn: async () => {
+      if (savedAmount === null) throw new Error("Save a credit amount first.");
+      const { data, error } = await supabase.rpc("claim_demo_credits", { _amount: savedAmount });
+      if (error) throw new Error(error.message);
+      return data;
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["credit-balance", userId] }),
+        queryClient.invalidateQueries({ queryKey: ["credit-ledger", userId] }),
+      ]);
+      setShowDemoStep(false);
+      setSavedAmount(null);
+      toast.success("Your free demo credits have been added.");
+    },
+    onError: (error) => toast.error(errorMessage(error)),
+  });
+  const parsedAmount = Number(amount);
+  const validAmount = Number.isSafeInteger(parsedAmount) && parsedAmount >= 1 && parsedAmount <= 10000;
   const { data: ledger, isPending, error } = useQuery({
     queryKey: ["credit-ledger", userId],
     queryFn: async () => {
@@ -41,6 +68,44 @@ function Credits() {
             <p className="mt-1 text-xs text-muted-foreground">Cannot be cashed out or transferred to a bank.</p>
           </div>
         </div>
+      </section>
+
+      <section className="glass rounded-3xl p-6 sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-semibold">Top up Trade Credits</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Choose how many demo credits you want to add.</p>
+          </div>
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">One free demo top-up per day</span>
+        </div>
+        <p className="mt-4 rounded-2xl border border-border bg-background/50 p-3 text-sm text-muted-foreground">
+          Demo mode: credits are free test credits. No real payment is taken, and no working QR code or payment link is generated.
+          You can claim one top-up each day, up to 10,000 TC.
+        </p>
+        {!showDemoStep ? (
+          <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
+            <label className="grid gap-2 text-sm font-medium">
+              Credits amount (1–10,000)
+              <Input type="number" min="1" max="10000" step="1" value={amount} onChange={(event) => { setAmount(event.target.value); setSavedAmount(null); }} placeholder="Enter credits" />
+            </label>
+            <Button type="button" variant="glass" disabled={!validAmount} onClick={() => setSavedAmount(parsedAmount)}>Save amount</Button>
+            <Button type="button" disabled={savedAmount === null} onClick={() => setShowDemoStep(true)}>Pay</Button>
+          </div>
+        ) : (
+          <div className="mt-5 rounded-2xl border border-primary/30 bg-primary/5 p-5">
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary">Demo top-up</p>
+            <h3 className="mt-2 text-2xl font-bold">{savedAmount?.toLocaleString("en-IN")} TC</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              This is a demo only. No payment will happen. Select below to receive these credits for free.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button type="button" disabled={claimDemoCredits.isPending} onClick={() => claimDemoCredits.mutate()}>
+                {claimDemoCredits.isPending ? "Adding credits…" : "Get free demo credits"}
+              </Button>
+              <Button type="button" variant="ghost" disabled={claimDemoCredits.isPending} onClick={() => setShowDemoStep(false)}>Back</Button>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
