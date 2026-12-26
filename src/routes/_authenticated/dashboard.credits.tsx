@@ -78,10 +78,6 @@ function Credits() {
           </div>
           <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">One free demo top-up per day</span>
         </div>
-        <p className="mt-4 rounded-2xl border border-border bg-background/50 p-3 text-sm text-muted-foreground">
-          Demo mode: credits are free test credits. No real payment is taken, and no working QR code or payment link is generated.
-          You can claim one top-up each day, up to 10,000 TC.
-        </p>
         {!showDemoStep ? (
           <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
             <label className="grid gap-2 text-sm font-medium">
