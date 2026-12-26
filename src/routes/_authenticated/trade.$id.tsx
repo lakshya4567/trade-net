@@ -208,6 +208,14 @@ function TradePage() {
         {trade.status === "completed" && trade.completed_at ? <p className="mt-5 text-success">Completed {dateTime(trade.completed_at)}.</p> : null}
       </section>
 
+      {isParty && iAmA && trade.status === "awaiting_confirmation" ? (
+        <section className="glass mt-5 rounded-3xl p-7">
+          <h2 className="text-2xl font-semibold">Buyer checkout</h2>
+          <p className="mt-2 text-muted-foreground">Continue to the delivery address, credit breakdown, and demo delivery estimate.</p>
+          <Button asChild className="mt-4"><Link to="/checkout/$id" params={{ id }}>Continue Pay</Link></Button>
+        </section>
+      ) : null}
+
       <section className="glass mt-5 grid gap-6 rounded-3xl p-7 sm:grid-cols-2">
         <div>
           <h2 className="text-xl font-semibold">Payment</h2>
