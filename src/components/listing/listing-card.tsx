@@ -17,7 +17,7 @@ export function ListingCard({ listing, priority }: { listing: ListingWithImages;
     <Link
       to="/listing/$id"
       params={{ id: listing.id }}
-      className="glass lift group flex h-full flex-col overflow-hidden rounded-3xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+      className="glass glass-sheen lift group flex h-full flex-col overflow-hidden rounded-3xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-card">
         {image ? (
@@ -26,7 +26,7 @@ export function ListingCard({ listing, priority }: { listing: ListingWithImages;
             alt={listing.title}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.07]"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground">
