@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { ArrowDownLeft, ArrowUpRight, Gift, LockKeyhole, Sparkles, Wallet } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { dateTime } from "@/lib/format";
 import { useCreditBalance } from "@/lib/my-data";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard/credits")({ component: Credits });
 
 function Credits() {
   const { userId } = Route.useRouteContext();
   const balance = useCreditBalance(userId);
-  const { data: ledger } = useQuery({
+  const { data: ledger, isPending, error } = useQuery({
     queryKey: ["credit-ledger", userId],
     queryFn: async () => {
       const { data, error } = await supabase.from("credit_ledger").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(200);
@@ -20,45 +22,74 @@ function Credits() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-4xl font-bold">Trade Credits</h1>
-      <section className="glass glass-sheen rounded-[2rem] p-8">
-        <p className="text-muted-foreground">Your balance</p>
-        <p className="mt-2 font-display text-6xl font-extrabold text-primary">{balance.data ?? 0}</p>
-        <p className="mt-3 max-w-xl text-muted-foreground">Trade Credits are not cash. They cannot be withdrawn as money and have no guaranteed monetary value.</p>
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Your TradeNet rewards</p>
+        <h1 className="mt-2 text-4xl font-bold">Trade Credits</h1>
+        <p className="mt-2 max-w-2xl text-muted-foreground">A platform loyalty balance for eligible TradeNet activity. It is not a bank balance or money.</p>
+      </header>
+
+      <section className="glass glass-sheen relative overflow-hidden rounded-[2rem] p-7 sm:p-9">
+        <div className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <div className="flex items-center gap-2 text-muted-foreground"><Wallet className="size-4" /> Available credits</div>
+            <p className="mt-3 font-display text-6xl font-extrabold tracking-tight text-primary">{balance.data ?? "—"} <span className="text-2xl">TC</span></p>
+            <p className="mt-3 text-sm text-muted-foreground">Your current Trade Credits balance</p>
+          </div>
+          <div className="rounded-2xl border border-primary/25 bg-primary/8 px-4 py-3">
+            <div className="flex items-center gap-2 font-semibold text-primary"><LockKeyhole className="size-4" /> Non-withdrawable</div>
+            <p className="mt-1 text-xs text-muted-foreground">Cannot be cashed out or transferred to a bank.</p>
+          </div>
+        </div>
       </section>
 
-      <section className="glass rounded-3xl p-7">
-        <h2 className="text-2xl font-semibold">How credits work</h2>
-        <ul className="mt-4 space-y-2 text-muted-foreground">
-          <li>You can offer credits only on listings whose owner accepts them.</li>
-          <li>Credits move between accounts only when a trade is completed — never when an offer is made or accepted.</li>
-          <li>Credits cannot be bought at the moment. Balances are adjusted only by authorised TradeNet staff, each time with a recorded reason.</li>
-          <li>Every change to your balance appears in the ledger below and cannot be edited or deleted.</li>
+      <section className="grid gap-4 md:grid-cols-2">
+        <div className="glass rounded-3xl p-6">
+          <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-2xl bg-primary/12 text-primary"><Gift className="size-5" /></span><h2 className="text-xl font-semibold">How you receive credits</h2></div>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">For now, credits may be granted by authorised TradeNet staff with a recorded reason, or received when an eligible credit-based trade is completed.</p>
+        </div>
+        <div className="glass rounded-3xl p-6">
+          <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-2xl bg-primary/12 text-primary"><Sparkles className="size-5" /></span><h2 className="text-xl font-semibold">How you use credits</h2></div>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">You can include credits in an offer on a listing whose owner accepts them. Credits move only when both sides complete the trade.</p>
+        </div>
+      </section>
+
+      <section className="rounded-3xl border border-border p-6">
+        <h2 className="text-xl font-semibold">Credit rules</h2>
+        <ul className="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
+          <li className="flex gap-2"><LockKeyhole className="mt-0.5 size-4 shrink-0 text-primary" /> Cannot be withdrawn, redeemed for cash, or sent to a bank account.</li>
+          <li className="flex gap-2"><LockKeyhole className="mt-0.5 size-4 shrink-0 text-primary" /> Cannot currently be purchased with UPI, cards, or other payment methods.</li>
+          <li className="flex gap-2"><ArrowUpRight className="mt-0.5 size-4 shrink-0 text-primary" /> A credit offer does not move credits; completion of the trade does.</li>
+          <li className="flex gap-2"><ArrowDownLeft className="mt-0.5 size-4 shrink-0 text-primary" /> Every balance change is recorded in your permanent activity ledger.</li>
         </ul>
-        <Link to="/policies" className="mt-4 inline-block text-primary hover:underline">Read the full Trade Credits rules</Link>
+        <Button asChild variant="glass" className="mt-5"><Link to="/policies">Read TradeNet policies</Link></Button>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold">Ledger</h2>
-        {ledger?.length === 0 ? <p className="mt-3 text-muted-foreground">No credit activity yet.</p> : null}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div><h2 className="text-2xl font-semibold">Credit activity</h2><p className="mt-1 text-sm text-muted-foreground">Your latest 200 balance changes.</p></div>
+        </div>
+        {error ? <p className="mt-4 text-sm text-destructive">Couldn't load your credit activity. Please refresh and try again.</p> : null}
+        {isPending ? <p className="mt-4 text-muted-foreground">Loading activity…</p> : null}
+        {ledger?.length === 0 ? <div className="mt-4 rounded-3xl border border-dashed border-border p-8 text-center text-muted-foreground">No credit activity yet. Eligible activity will appear here.</div> : null}
         {ledger && ledger.length > 0 ? (
           <div className="mt-4 overflow-x-auto rounded-3xl border border-border">
-            <table className="w-full min-w-[32rem] text-left">
-              <thead className="text-sm text-muted-foreground">
+            <table className="w-full min-w-[34rem] text-left">
+              <thead className="bg-muted/40 text-sm text-muted-foreground">
                 <tr className="border-b border-border">
                   <th scope="col" className="px-5 py-3 font-medium">When</th>
-                  <th scope="col" className="px-5 py-3 font-medium">Reason</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Activity</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Change</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Balance after</th>
+                  <th scope="col" className="px-5 py-3 text-right font-medium">Balance</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {ledger.map((row) => (
                   <tr key={row.id}>
-                    <td className="px-5 py-3 text-muted-foreground">{dateTime(row.created_at)}</td>
+                    <td className="px-5 py-3 text-sm text-muted-foreground">{dateTime(row.created_at)}</td>
                     <td className="px-5 py-3">{row.reason}</td>
-                    <td className={`px-5 py-3 text-right font-semibold ${row.delta >= 0 ? "text-success" : "text-destructive"}`}>{row.delta >= 0 ? `+${row.delta}` : row.delta}</td>
-                    <td className="px-5 py-3 text-right">{row.balance_after}</td>
+                    <td className={`px-5 py-3 text-right font-semibold tabular-nums ${row.delta >= 0 ? "text-success" : "text-destructive"}`}>{row.delta >= 0 ? `+${row.delta}` : row.delta} TC</td>
+                    <td className="px-5 py-3 text-right tabular-nums">{row.balance_after} TC</td>
                   </tr>
                 ))}
               </tbody>
