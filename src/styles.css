@@ -284,35 +284,99 @@ html[data-theme="obsidian"] .lift:hover {
 }
 
  
-/* Optional Sky Blue theme — exact palette supplied for TradeNet. */
+/* Sky Blue — bright, legible light theme with blue-tinted surfaces. */
 html[data-theme="sky"] {
   color-scheme: light;
-  --background: #F8FAFC; --foreground: #0F172A;
-  --card: #FFFFFF; --card-foreground: #0F172A;
-  --popover: #FFFFFF; --popover-foreground: #0F172A;
-  --primary: #38BDF8; --primary-foreground: #0F172A; --gold: #38BDF8;
-  --secondary: #E0F2FE; --secondary-foreground: #0F172A;
-  --muted: #E0F2FE; --muted-foreground: #475569;
-  --accent: #E0F2FE; --accent-foreground: #0F172A;
-  --destructive: #DC2626; --destructive-foreground: #FFFFFF; --success: #15803D;
-  --border: #BAE6FD; --input: #BAE6FD; --ring: #38BDF8;
-  --chart-1: #38BDF8; --chart-2: #0EA5E9; --chart-3: #0284C7; --chart-4: #0F172A; --chart-5: #7DD3FC;
-  --sidebar: #E0F2FE; --sidebar-foreground: #0F172A;
-  --sidebar-primary: #38BDF8; --sidebar-primary-foreground: #0F172A;
-  --sidebar-accent: #BAE6FD; --sidebar-accent-foreground: #0F172A;
-  --sidebar-border: #BAE6FD; --sidebar-ring: #38BDF8;
-  --glow: 0 0 0 1px rgb(56 189 248 / 22%), 0 18px 48px -22px rgb(56 189 248 / 35%);
-  --depth: 0 24px 60px -38px rgb(15 23 42 / 25%);
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --card: #E0F2FE;
+  --card-foreground: #0F172A;
+  --popover: #F8FAFC;
+  --popover-foreground: #0F172A;
+  --primary: #38BDF8;
+  --primary-foreground: #0F172A;
+  --gold: #0284C7;
+  --secondary: #E0F2FE;
+  --secondary-foreground: #0F172A;
+  --muted: #E0F2FE;
+  --muted-foreground: #334155;
+  --accent: #E0F2FE;
+  --accent-foreground: #0F172A;
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --success: #166534;
+  --border: #BAE6FD;
+  --input: #7DD3FC;
+  --ring: #0284C7;
+  --chart-1: #0284C7;
+  --chart-2: #38BDF8;
+  --chart-3: #0F172A;
+  --chart-4: #0EA5E9;
+  --chart-5: #7DD3FC;
+  --sidebar: #E0F2FE;
+  --sidebar-foreground: #0F172A;
+  --sidebar-primary: #0284C7;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #BAE6FD;
+  --sidebar-accent-foreground: #0F172A;
+  --sidebar-border: #BAE6FD;
+  --sidebar-ring: #0284C7;
+  --glow: 0 0 0 1px rgb(56 189 248 / 24%), 0 16px 42px -24px rgb(2 132 199 / 35%);
+  --depth: 0 24px 60px -38px rgb(15 23 42 / 18%);
+  --brand-word: #0F172A;
+  --brand-accent: #0284C7;
 }
 html[data-theme="sky"] body {
-  background-image: radial-gradient(60rem 34rem at 90% -14rem, rgb(56 189 248 / 18%), transparent 68%), radial-gradient(42rem 28rem at -14rem 38%, rgb(224 242 254 / 75%), transparent 70%);
+  background-color: #F8FAFC;
+  background-image:
+    radial-gradient(58rem 34rem at 92% -12rem, rgb(56 189 248 / 17%), transparent 70%),
+    radial-gradient(44rem 30rem at -12rem 34%, rgb(224 242 254 / 85%), transparent 72%);
+  color: #0F172A;
 }
 html[data-theme="sky"] .glass {
-  background: linear-gradient(145deg, rgb(255 255 255 / 82%), rgb(224 242 254 / 64%));
-  border-color: rgb(56 189 248 / 24%); backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), 0 24px 60px -42px rgb(15 23 42 / 24%);
+  background: linear-gradient(145deg, rgb(224 242 254 / 94%), rgb(224 242 254 / 76%));
+  border-color: rgb(2 132 199 / 18%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), 0 18px 48px -36px rgb(15 23 42 / 22%);
 }
-html[data-theme="sky"] .glass-solid { background: rgb(255 255 255 / 94%); border-color: #BAE6FD; }
-html[data-theme="sky"] .glass-sheen::after { background: linear-gradient(135deg, rgb(255 255 255 / 65%), transparent 45%, rgb(56 189 248 / 7%)); }
-html[data-theme="sky"] .lift:hover { border-color: rgb(56 189 248 / 65%); box-shadow: 0 22px 60px -38px rgb(14 165 233 / 38%); }
+html[data-theme="sky"] .glass-solid {
+  background: #E0F2FE;
+  border-color: #BAE6FD;
+  color: #0F172A;
+}
+html[data-theme="sky"] .glass-sheen::after {
+  background: linear-gradient(135deg, rgb(255 255 255 / 78%), transparent 48%, rgb(56 189 248 / 8%));
+}
+html[data-theme="sky"] .lift:hover {
+  border-color: #38BDF8;
+  box-shadow: 0 22px 56px -38px rgb(2 132 199 / 35%);
+}
+html[data-theme="sky"] header {
+  background: rgb(248 250 252 / 88%);
+  border-color: #BAE6FD;
+  box-shadow: 0 12px 36px -30px rgb(15 23 42 / 24%);
+}
+html[data-theme="sky"] input,
+html[data-theme="sky"] textarea,
+html[data-theme="sky"] [role="combobox"] {
+  color: #0F172A;
+}
+html[data-theme="sky"] input::placeholder,
+html[data-theme="sky"] textarea::placeholder {
+  color: #64748B;
+}
+html[data-theme="sky"] .text-muted-foreground { color: #475569; }
+html[data-theme="sky"] .text-primary { color: #0284C7; }
+html[data-theme="sky"] .bg-primary { background-color: #38BDF8; }
+html[data-theme="sky"] .border-primary { border-color: #0284C7; }
+
+/* Theme-aware wordmark keeps the brand crisp on every palette. */
+.tradenet-logo .logo-mark-bg { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+.tradenet-logo .logo-mark-line { stroke: var(--primary); }
+.tradenet-logo .logo-word { color: var(--foreground); }
+.tradenet-logo .logo-accent { color: var(--gold); }
+html[data-theme="sky"] .tradenet-logo .logo-mark-bg { fill: #0F172A; stroke: #0F172A; }
+html[data-theme="sky"] .tradenet-logo .logo-mark-line { stroke: #38BDF8; }
+html[data-theme="sky"] .tradenet-logo .logo-word { color: #0F172A; }
+html[data-theme="sky"] .tradenet-logo .logo-accent { color: #0284C7; }
