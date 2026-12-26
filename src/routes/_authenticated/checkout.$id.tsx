@@ -24,7 +24,7 @@ function DemoCheckout() {
   const { data: trade, isPending } = useQuery({
     queryKey: ["checkout-trade", id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("transactions").select("id, party_a, party_b, agreed_cash, agreed_credits, fee_percent, status, checkout_paid_at, delivery_address, estimated_delivery_at").eq("id", id).maybeSingle();
+      const { data, error } = await (supabase.from as any)("transactions").select("id, party_a, party_b, agreed_cash, agreed_credits, fee_percent, status, checkout_paid_at, delivery_address, estimated_delivery_at").eq("id", id).maybeSingle();
       if (error) throw new Error(error.message);
       return data;
     },
