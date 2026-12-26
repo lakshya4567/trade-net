@@ -72,14 +72,14 @@ function HeroExchange({ a, b }: { a: ListingWithImages | undefined; b: ListingWi
   if (!a || !b) return null;
   return (
     <div className="relative mx-auto w-full max-w-xl" aria-label="Example exchange between two demonstration listings">
-      <div className="glass glass-sheen w-[72%] overflow-hidden rounded-[2rem]">
+      <div className="glass glass-sheen lift w-[72%] overflow-hidden rounded-[2rem]">
         <img src={a.images[0]} alt={a.title} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
         <div className="p-5">
           <p className="truncate font-semibold">{a.title}</p>
           <p className="text-sm text-muted-foreground">Owner's suggested value · {inr(a.suggested_value)}</p>
         </div>
       </div>
-      <div className="glass glass-sheen relative -mt-8 ml-auto w-[72%] overflow-hidden rounded-[2rem]">
+      <div className="glass glass-sheen lift relative -mt-8 ml-auto w-[72%] overflow-hidden rounded-[2rem]">
         <img src={b.images[0]} alt={b.title} fetchPriority="high" className="aspect-[4/3] w-full object-cover" />
         <div className="p-5">
           <p className="truncate font-semibold">{b.title}</p>
@@ -103,11 +103,11 @@ function Home() {
 
   return (
     <div>
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
-        <div>
+      <section className="relative isolate mx-auto grid max-w-7xl items-center gap-14 overflow-hidden px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-24"><div aria-hidden="true" className="ambient-glow pointer-events-none absolute -right-24 top-0 -z-10 size-[28rem] rounded-full bg-primary/10 blur-[110px]" />
+        <div className="motion-enter">
           <Eyebrow>Your assets. Your value. More possibilities.</Eyebrow>
-          <h1 className="mt-5 text-5xl font-extrabold sm:text-6xl lg:text-7xl">
-            Your assets can do more than <span className="text-primary">sell</span>.
+          <h1 className="mt-5 max-w-3xl text-5xl font-extrabold leading-[0.98] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+            Your assets can do more than <span className="bg-gradient-to-r from-primary via-primary to-primary/55 bg-clip-text text-transparent">sell</span>.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
             TradeNet is a marketplace where people and businesses exchange, buy, sell and auction what they own.
@@ -135,7 +135,7 @@ function Home() {
             <Link to="/policies" className="text-primary underline-offset-4 hover:underline">fees and policies</Link>.
           </p>
         </div>
-        <HeroExchange a={latest[0]} b={latest[1]} />
+        <div className="motion-enter [animation-delay:140ms]"><HeroExchange a={latest[0]} b={latest[1]} /></div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
