@@ -1681,6 +1681,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_demo_credits: {
+        Args: { _amount: number }
+        Returns: number
+      }
       admin_adjust_credits: {
         Args: { _delta: number; _reason: string; _user: string }
         Returns: number
