@@ -36,6 +36,13 @@
       "when": 1797674026212,
       "tag": "0004_complete_platform_stage2",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798329600000,
+      "tag": "0005_daily_demo_credit_topups",
+      "breakpoints": true
     }
   ]
 }
