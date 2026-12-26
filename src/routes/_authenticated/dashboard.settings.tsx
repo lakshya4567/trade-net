@@ -12,6 +12,7 @@ import { Field } from "@/components/site/bits";
 import { errorMessage, initials } from "@/lib/format";
 import { avatarUrl } from "@/lib/listing-data";
 import type { Enums } from "@/integrations/supabase/types";
+import { useTradeNetTheme } from "@/components/site/theme-provider";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({ component: Settings });
 
@@ -139,10 +140,40 @@ function Settings() {
   };
 
   const isBusiness = accountType !== "individual";
+  const { theme, setTheme } = useTradeNetTheme();
 
   return (
     <div className="space-y-8">
       <h1 className="text-4xl font-bold">Settings</h1>
+
+      <section className="glass glass-sheen space-y-5 rounded-3xl p-7">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">TradeNet appearance</p>
+          <h2 className="mt-2 text-2xl font-semibold">Choose your theme</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Your choice is saved on this device and can be changed any time.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <button type="button" onClick={() => setTheme("classic")} aria-pressed={theme === "classic"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "classic" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
+            <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-white/10">
+              <span className="w-2/3 bg-[#090909]" />
+              <span className="flex-1 bg-[#FFD500]" />
+            </span>
+            <span className="block font-semibold">Classic Yellow</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Original TradeNet black and yellow palette</span>
+            <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "classic" ? "✓ Currently active" : "Switch to Classic"}</span>
+          </button>
+          <button type="button" onClick={() => setTheme("obsidian")} aria-pressed={theme === "obsidian"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "obsidian" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
+            <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-white/10">
+              <span className="w-2/3 bg-[#090D18]" />
+              <span className="flex-1 bg-[#D6B879]" />
+            </span>
+            <span className="block font-semibold">Midnight Obsidian</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Champagne gold, graphite glass and ivory</span>
+            <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "obsidian" ? "✓ Currently active" : "Switch to Obsidian"}</span>
+          </button>
+        </div>
+      </section>
+
 
       <form onSubmit={saveProfile} className="glass space-y-5 rounded-3xl p-7">
         <h2 className="text-2xl font-semibold">Public profile</h2>
