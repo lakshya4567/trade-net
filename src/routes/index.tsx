@@ -123,7 +123,13 @@ function Home() {
             <Button asChild size="xl" variant="glass">
               <Link to="/sell">List an asset</Link>
             </Button>
+            <Button asChild size="xl" variant="glass">
+              <Link to="/dashboard/credits">Get Trade Credits</Link>
+            </Button>
           </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Trade Credits currently have a free demo top-up: one claim per day. No real payment is taken.
+          </p>
           <p className="mt-6 text-sm text-muted-foreground">
             Free to join. Fees are not being charged yet — see{" "}
             <Link to="/policies" className="text-primary underline-offset-4 hover:underline">fees and policies</Link>.
