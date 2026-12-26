@@ -87,7 +87,8 @@ function Policies() {
         <Section title="Trade Credits">
           <p>Trade Credits are platform-managed credits. They are not cash, cannot be withdrawn as money and carry no guaranteed monetary value.</p>
           <p>Credits can be offered only on listings whose owner accepts them. They move between accounts only when a trade is completed, and every change is recorded in a permanent ledger you can read from your dashboard.</p>
-          <p>Credits cannot be purchased at the moment. Balances can be adjusted only by authorised TradeNet staff, and each adjustment is recorded with a reason.</p>
+          <p>Real-money purchases are not available. Members can claim one free demo top-up per day, choosing an amount from 1 to 10,000 TC. Demo top-ups do not use a QR code, payment link or payment provider, and no money is collected.</p>
+          <p>Other balance adjustments can be made only by authorised TradeNet staff, and each adjustment is recorded with a reason. Credits may also be received through eligible completed trades.</p>
         </Section>
 
         <Section title="Cancellations and refunds">
