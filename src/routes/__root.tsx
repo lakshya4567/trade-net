@@ -15,6 +15,7 @@ import { AuthProvider } from "@/hooks/use-auth";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { GuidedTour } from "@/components/site/guided-tour";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -155,6 +156,7 @@ function RootComponent() {
             <Outlet />
           </main>
           <SiteFooter />
+          <GuidedTour />
         </div>
         <Toaster position="top-center" theme="dark" richColors />
       </AuthProvider>
