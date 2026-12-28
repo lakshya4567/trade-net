@@ -115,7 +115,7 @@ function Home() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild size="xl">
-              <Link to="/marketplace">
+              <Link to="/marketplace" data-tour="marketplace-cta">
                 Browse the marketplace
                 <ArrowRight />
               </Link>
@@ -140,7 +140,7 @@ function Home() {
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <Reveal>
-          <Eyebrow>Five ways to trade</Eyebrow>
+          <Eyebrow data-tour="trade-methods">Five ways to trade</Eyebrow>
           <h2 className="mt-3 max-w-2xl text-4xl font-bold sm:text-5xl">Exchanging is as practical as buying.</h2>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
             Every listing shows which of these its owner accepts, so you always know what kind of offer to make.
@@ -172,7 +172,7 @@ function Home() {
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Eyebrow>On the marketplace</Eyebrow>
+            <Eyebrow data-tour="latest-listings">On the marketplace</Eyebrow>
             <h2 className="mt-3 text-4xl font-bold sm:text-5xl">Latest listings</h2>
           </div>
           <Button asChild variant="glass">
