@@ -121,7 +121,7 @@ function Home() {
               </Link>
             </Button>
             <Button asChild size="xl" variant="glass">
-              <Link to="/sell">List an asset</Link>
+              <Link to="/sell" data-tour="list-asset-cta">List an asset</Link>
             </Button>
             <Button asChild size="xl" variant="glass">
               <Link to="/dashboard/credits">Get Trade Credits</Link>
