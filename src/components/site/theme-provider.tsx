@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-export type TradeNetTheme = "classic" | "obsidian" | "sky";
+export type TradeNetTheme = "classic" | "obsidian";
 
 type ThemeContextValue = {
   theme: TradeNetTheme;
