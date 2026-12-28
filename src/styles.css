@@ -473,16 +473,13 @@ html[data-theme="emerald"] textarea,
 html[data-theme="emerald"] [role="combobox"] { color: var(--foreground); }
 html[data-theme="emerald"] input::placeholder,
 html[data-theme="emerald"] textarea::placeholder { color: #C2D9CC; opacity: 1; }
-html[data-theme="emerald"] .tradenet-logo .logo-mark-bg { fill: #19392F; stroke: #426B59; }
-html[data-theme="emerald"] .tradenet-logo .logo-mark-line { stroke: #69D6A5; }
-html[data-theme="emerald"] .tradenet-logo .logo-word { color: #F3F7F2; }
-html[data-theme="emerald"] .tradenet-logo .logo-accent { color: #D8C58A; }
-
-/* Theme-aware wordmark keeps the brand crisp on every palette. */
-.tradenet-logo .logo-mark-bg { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
-.tradenet-logo .logo-mark-line { stroke: var(--primary); }
+/* TradeNet geometric yellow-and-black identity; keep the wordmark crisp on dark themes. */
 .tradenet-logo .logo-word { color: var(--foreground); }
-.tradenet-logo .logo-accent { color: var(--gold); }
+.tradenet-logo .logo-accent { color: var(--gold); font-weight: 800; }
+html[data-theme="emerald"] .tradenet-logo .logo-word { color: #FFFFFF; }
+html[data-theme="emerald"] .tradenet-logo .logo-accent { color: #FFD500; }
+html[data-theme="obsidian"] .tradenet-logo .logo-word { color: #FFFFFF; }
+html[data-theme="obsidian"] .tradenet-logo .logo-accent { color: #FFD500; }
 html[data-theme="sky"] .tradenet-logo .logo-mark-bg { fill: #0F172A; stroke: #0F172A; }
 html[data-theme="sky"] .tradenet-logo .logo-mark-line { stroke: #38BDF8; }
 html[data-theme="sky"] .tradenet-logo .logo-word { color: #0F172A; }
