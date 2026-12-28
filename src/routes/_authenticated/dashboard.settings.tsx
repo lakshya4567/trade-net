@@ -171,16 +171,7 @@ function Settings() {
             <span className="mt-1 block text-sm text-muted-foreground">Champagne gold, graphite glass and ivory</span>
             <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "obsidian" ? "✓ Currently active" : "Switch to Obsidian"}</span>
           </button>
-          <button type="button" onClick={() => setTheme("sky")} aria-pressed={theme === "sky"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "sky" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
-            <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-slate-300/40">
-              <span className="w-1/3 bg-[#F8FAFC]" />
-              <span className="w-1/3 bg-[#E0F2FE]" />
-              <span className="flex-1 bg-[#38BDF8]" />
-            </span>
-            <span className="block font-semibold">Sky Blue</span>
-            <span className="mt-1 block text-sm text-muted-foreground">Crisp off-white, soft blue surfaces and sky-blue accents</span>
-            <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "sky" ? "✓ Currently active" : "Switch to Sky Blue"}</span>
-          </button>
+>
         </div>
       </section>
 
