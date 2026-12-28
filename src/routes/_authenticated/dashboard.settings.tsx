@@ -171,7 +171,15 @@ function Settings() {
             <span className="mt-1 block text-sm text-muted-foreground">Champagne gold, graphite glass and ivory</span>
             <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "obsidian" ? "✓ Currently active" : "Switch to Obsidian"}</span>
           </button>
->
+          <button type="button" onClick={() => setTheme("emerald")} aria-pressed={theme === "emerald"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "emerald" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
+            <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-white/10">
+              <span className="w-2/3 bg-[#0B211B]" />
+              <span className="flex-1 bg-[#69D6A5]" />
+            </span>
+            <span className="block font-semibold">Emerald Noir</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Deep forest, jade green and soft platinum</span>
+            <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "emerald" ? "✓ Currently active" : "Switch to Emerald Noir"}</span>
+          </button>
         </div>
       </section>
 
