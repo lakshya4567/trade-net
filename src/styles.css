@@ -409,7 +409,7 @@ html[data-theme="emerald"] {
   --secondary: oklch(0.235 0.035 165);
   --secondary-foreground: oklch(0.95 0.012 145);
   --muted: oklch(0.22 0.03 165);
-  --muted-foreground: oklch(0.76 0.025 155);
+  --muted-foreground: oklch(0.86 0.018 155);
   --accent: oklch(0.285 0.055 160);
   --accent-foreground: oklch(0.97 0.01 145);
   --destructive: oklch(0.66 0.19 25);
@@ -452,7 +452,7 @@ html[data-theme="emerald"] .glass-solid {
   border-color: oklch(0.9 0.04 155 / 18%);
   color: var(--foreground);
 }
-html[data-theme="emerald"] .text-muted-foreground { color: #B9D2C6; }
+html[data-theme="emerald"] .text-muted-foreground { color: #D6E8DE; opacity: 1; }
 html[data-theme="emerald"] button.bg-primary,
 html[data-theme="emerald"] a.bg-primary,
 html[data-theme="emerald"] .bg-primary {
@@ -472,7 +472,7 @@ html[data-theme="emerald"] input,
 html[data-theme="emerald"] textarea,
 html[data-theme="emerald"] [role="combobox"] { color: var(--foreground); }
 html[data-theme="emerald"] input::placeholder,
-html[data-theme="emerald"] textarea::placeholder { color: #A9C5B7; }
+html[data-theme="emerald"] textarea::placeholder { color: #C2D9CC; opacity: 1; }
 html[data-theme="emerald"] .tradenet-logo .logo-mark-bg { fill: #19392F; stroke: #426B59; }
 html[data-theme="emerald"] .tradenet-logo .logo-mark-line { stroke: #69D6A5; }
 html[data-theme="emerald"] .tradenet-logo .logo-word { color: #F3F7F2; }
