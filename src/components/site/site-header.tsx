@@ -130,7 +130,7 @@ export function SiteHeader() {
 
   return (
     <header className="glass glass-sheen sticky top-0 z-40 border-x-0 border-t-0 border-b border-border bg-background/70 shadow-[0_12px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-5 py-3.5 sm:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl md:h-24 items-center gap-4 px-5 py-3.5 sm:px-8">
         <Link to="/" aria-label="TradeNet home" data-tour="brand" className="shrink-0 rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
           <Logo />
         </Link>
