@@ -148,7 +148,7 @@ export function GuidedTour() {
               height: targetElement.getBoundingClientRect().height + 12,
             }} />
           ) : null}
-          <section className="fixed z-[95] w-[min(340px,calc(100vw-32px))] rounded-2xl border border-border bg-background p-5 text-foreground shadow-2xl" style={{ top: position.top, left: position.left }} role="dialog" aria-modal="true" aria-labelledby="tn-tour-title">
+          <section className="glass glass-sheen fixed z-[95] w-[min(340px,calc(100vw-32px))] rounded-3xl border border-white/20 p-5 text-foreground shadow-[0_24px_80px_-28px_rgba(0,0,0,0.7)] backdrop-blur-2xl" style={{ top: position.top, left: position.left }} role="dialog" aria-modal="true" aria-labelledby="tn-tour-title">
             <div className="mb-3 flex items-center justify-between gap-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-primary">Guided tour · {index + 1} of {STEPS.length}</span>
               <button type="button" onClick={finish} aria-label="Close tour" className="rounded-full p-1.5 text-muted-foreground hover:bg-foreground/10"><X className="size-4" /></button>
