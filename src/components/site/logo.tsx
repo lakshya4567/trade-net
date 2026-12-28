@@ -7,9 +7,9 @@ export function Logo({ className }: { className?: string }) {
         src="/logo.png"
         alt=""
         aria-hidden="true"
-        className="size-14 shrink-0 object-contain"
+        className="size-16 shrink-0 object-contain md:size-20"
       />
-      <span className="font-display text-[1.35rem] font-extrabold tracking-[-0.045em] leading-none">
+      <span className="font-display text-[1.5rem] md:text-[1.75rem] font-extrabold tracking-[-0.045em] leading-none">
         <span className="logo-word">Trade</span><span className="logo-accent">Net</span>
       </span>
     </span>
