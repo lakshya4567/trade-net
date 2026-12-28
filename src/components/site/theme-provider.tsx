@@ -15,7 +15,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    const next: TradeNetTheme = stored === "obsidian" || stored === "emerald" ? stored : "classic";
+    const next: TradeNetTheme = stored === "obsidian" ? "obsidian" : stored === "emerald" ? "emerald" : "classic";
     setThemeState(next);
     document.documentElement.dataset.theme = next;
   }, []);
