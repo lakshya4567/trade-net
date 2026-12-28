@@ -45,7 +45,7 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
   };
   return (
     <>
-      <form onSubmit={submit} role="search" className="relative w-full">
+      <form onSubmit={submit} role="search" data-tour="search" className="relative w-full">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
         <Input
           value={text}
@@ -54,7 +54,7 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
           aria-label="Search the marketplace"
           className="h-10 rounded-full pl-10 pr-12"
         />
-        <Button type="button" variant="ghost" size="icon" onClick={() => setAssistantOpen(true)} aria-label="Ask TradeNet AI" title="Ask TradeNet AI" className="absolute right-1 top-1/2 size-8 -translate-y-1/2 rounded-full text-primary hover:bg-primary/10">
+        <Button type="button" variant="ghost" size="icon" onClick={() => setAssistantOpen(true)} aria-label="Ask TradeNet AI" title="Ask TradeNet AI" data-tour="ai-assistant" className="absolute right-1 top-1/2 size-8 -translate-y-1/2 rounded-full text-primary hover:bg-primary/10">
           <Sparkles className="size-4" />
         </Button>
       </form>
@@ -131,11 +131,11 @@ export function SiteHeader() {
   return (
     <header className="glass glass-sheen sticky top-0 z-40 border-x-0 border-t-0 border-b border-border bg-background/70 shadow-[0_12px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
       <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-5 py-3.5 sm:px-8">
-        <Link to="/" aria-label="TradeNet home" className="shrink-0 rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+        <Link to="/" aria-label="TradeNet home" data-tour="brand" className="shrink-0 rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden items-center lg:flex">
-          <Link to="/marketplace" className={NAV_LINK} activeProps={ACTIVE}>Marketplace</Link>
+          <Link to="/marketplace" data-tour="marketplace-nav" className={NAV_LINK} activeProps={ACTIVE}>Marketplace</Link>
           <Link to="/how-it-works" className={NAV_LINK} activeProps={ACTIVE}>How it works</Link>
           <Link to="/policies" className={NAV_LINK} activeProps={ACTIVE}>Fees &amp; policies</Link>
         </nav>
@@ -157,7 +157,7 @@ export function SiteHeader() {
           ) : null}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu" data-tour="mobile-menu">
                 <Menu />
               </Button>
             </SheetTrigger>
@@ -166,7 +166,7 @@ export function SiteHeader() {
               <div className="mt-6 space-y-6">
                 <SearchBox onDone={close} />
                 <nav aria-label="Mobile" className="flex flex-col gap-1 text-lg">
-                  <Link to="/marketplace" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">Marketplace</Link>
+                  <Link to="/marketplace" data-tour="marketplace-nav" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">Marketplace</Link>
                   <Link to="/how-it-works" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">How it works</Link>
                   <Link to="/policies" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">Fees &amp; policies</Link>
                   <Link to="/sell" onClick={close} className="rounded-xl px-3 py-2.5 hover:bg-foreground/5">List an asset</Link>
