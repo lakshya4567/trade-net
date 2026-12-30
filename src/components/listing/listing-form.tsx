@@ -220,7 +220,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           <legend className="mb-3 text-lg font-semibold">Listing type</legend>
           {([["standard", "Standard listing", "Receive offers of items, cash or credits and negotiate."], ["auction", "Auction", "Members compete with cash, items or both. You choose the winner."]] as const).map(([option, label, blurb]) => (
             <label key={option} className={`cursor-pointer rounded-2xl border p-5 transition-colors ${kind === option ? "border-primary bg-primary/10" : "border-border hover:border-primary/40"}`}>
-              <input type="radio" name="kind" value={option} checked={kind === option} onChange={() => setKind(option)} className="sr-only" />
+              <input type="radio" name="kind" value={option} checked={kind === option} onChange={() => { if (option === "auction" && bulkItems.length > 0) { toast.info("Clear the bulk listing queue before switching to an auction."); return; } setKind(option); }} className="sr-only" />
               <span className="block font-semibold">{label}</span>
               <span className="mt-1 block text-sm text-muted-foreground">{blurb}</span>
             </label>
@@ -257,7 +257,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
         </div>
         <p className="text-sm text-muted-foreground">Up to {MAX_PHOTOS} photos, JPEG, PNG or WebP, 5 MB each. The first photo is the cover.</p>
         {!editing ? (
-          <BulkListingScanner
+          {kind === "standard" && <BulkListingScanner
             categories={parents}
             onConfirm={(items) => {
               setBulkItems((current) => [...current, ...items.map((item) => ({
