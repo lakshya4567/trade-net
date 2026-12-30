@@ -93,6 +93,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
     const auction = kind === "auction";
     if (!auction && !Object.values(methods).some(Boolean)) { toast.error("Choose at least one trading method."); return; }
     if (bulkItems.length > 0 && (editing || auction)) { toast.error("Bulk scan is available for new standard listings only."); return; }
+    if (bulkItems.some((item) => item.title.trim().length < 3)) { toast.error("Every bulk item needs a title of at least 3 characters."); return; }
     setBusy(true);
     try {
       const shared = {
@@ -133,6 +134,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
         if (createError) throw createError;
         const uploaded: { listing_id: string; path: string; sort_order: number }[] = [];
         try {
+          if (created.length !== bulkItems.length) throw new Error("Not all bulk listings were created. Please try again.");
           for (const [index, item] of bulkItems.entries()) {
             const path = `${userId}/${crypto.randomUUID()}.jpg`;
             const { error } = await supabase.storage.from("listing-images").upload(path, item.file, { contentType: "image/jpeg" });
