@@ -66,7 +66,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
   const [kept, setKept] = useState(existingImages);
   const [files, setFiles] = useState<{ file: File; preview: string }[]>([]);
   const [busy, setBusy] = useState(false);
-  const [bulkItems, setBulkItems] = useState<(BulkScanItem & { preview: string; categoryId: string })[]>([]);
+  const [bulkItems, setBulkItems] = useState<(BulkScanItem & { categoryId: string; suggestedValue: string; condition: Enums<"item_condition"> })[]>([]);
 
   const parents = categories.filter((category) => category.parent_id === null);
   const children = categories.filter((category) => category.parent_id === categoryId);
@@ -94,6 +94,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
     if (!auction && !Object.values(methods).some(Boolean)) { toast.error("Choose at least one trading method."); return; }
     if (bulkItems.length > 0 && (editing || auction)) { toast.error("Bulk scan is available for new standard listings only."); return; }
     if (bulkItems.some((item) => item.title.trim().length < 3)) { toast.error("Every bulk item needs a title of at least 3 characters."); return; }
+    if (bulkItems.some((item) => !Number.isFinite(Number(item.suggestedValue)) || Number(item.suggestedValue) <= 0)) { toast.error("Enter a suggested value greater than ₹0 for every bulk item."); return; }
     setBusy(true);
     try {
       const shared = {
@@ -126,6 +127,8 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           brand: item.brand?.trim() || null,
           model: item.model?.trim() || null,
           quantity: 1,
+          condition: item.condition,
+          suggested_value: Number(item.suggestedValue),
           owner_id: userId,
           kind: "standard" as const,
           expires_at: ends,
@@ -136,10 +139,12 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
         try {
           if (created.length !== bulkItems.length) throw new Error("Not all bulk listings were created. Please try again.");
           for (const [index, item] of bulkItems.entries()) {
+            const createdListing = created[index];
+            if (!createdListing) throw new Error("A bulk listing could not be matched to its image.");
             const path = `${userId}/${crypto.randomUUID()}.jpg`;
             const { error } = await supabase.storage.from("listing-images").upload(path, item.file, { contentType: "image/jpeg" });
             if (error) throw error;
-            uploaded.push({ listing_id: created[index].id, path, sort_order: 0 });
+            uploaded.push({ listing_id: createdListing.id, path, sort_order: 0 });
           }
           const { error } = await supabase.from("listing_images").insert(uploaded);
           if (error) throw error;
@@ -150,7 +155,9 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           throw error;
         }
         toast.success(`${created.length} separate listings published.`);
-        onSaved(created[0].id);
+        const firstCreated = created[0];
+        if (!firstCreated) throw new Error("Your bulk listings were saved, but no listing ID was returned.");
+        onSaved(firstCreated.id);
         return;
       }
       let listingId: string;
@@ -255,6 +262,8 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
               setBulkItems((current) => [...current, ...items.map((item) => ({
                 ...item,
                 categoryId: parents.find((entry) => entry.name.toLowerCase() === item.category?.toLowerCase())?.id ?? NONE,
+                suggestedValue: "",
+                condition,
               }))]);
               toast.success(`${items.length} item(s) added to your bulk listing queue.`);
             }}
@@ -295,6 +304,13 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
                 <div className="min-w-0 space-y-2">
                   <Input aria-label={`Item ${index + 1} title`} value={item.title} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, title: event.target.value } : entry))} maxLength={120} />
                   <Textarea aria-label={`Item ${index + 1} description`} value={item.description} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, description: event.target.value } : entry))} rows={2} maxLength={1200} />
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <Input aria-label={`Item ${index + 1} suggested value in rupees`} inputMode="numeric" placeholder="Suggested value (₹)" value={item.suggestedValue} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, suggestedValue: event.target.value.replace(/[^\d.]/g, "") } : entry))} />
+                    <Select value={item.condition} onValueChange={(next) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, condition: CONDITIONS.find((value) => value === next) ?? "good" } : entry))}>
+                      <SelectTrigger aria-label={`Item ${index + 1} condition`}><SelectValue /></SelectTrigger>
+                      <SelectContent>{CONDITIONS.map((entry) => <SelectItem key={entry} value={entry}>{CONDITION_LABEL[entry]}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
                   <Select value={item.categoryId} onValueChange={(next) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, categoryId: next } : entry))}>
                     <SelectTrigger aria-label={`Item ${index + 1} category`}><SelectValue /></SelectTrigger>
                     <SelectContent><SelectItem value={NONE}>Choose category</SelectItem>{parents.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entry.name}</SelectItem>)}</SelectContent>
@@ -347,6 +363,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
             </>
           )}
 
+          {bulkItems.length === 0 && (
           <Field label="Condition">
             <Select value={condition} onValueChange={(next) => setCondition(CONDITIONS.find((entry) => entry === next) ?? "good")}>
               <SelectTrigger aria-label="Condition"><SelectValue /></SelectTrigger>
@@ -355,6 +372,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
               </SelectContent>
             </Select>
           </Field>
+          )}
           <Field label="Quantity" hint="Use more than 1 for a bulk lot traded together.">
             <Input inputMode="numeric" value={quantity} onChange={(event) => setQuantity(event.target.value.replace(/\D/g, ""))} required />
           </Field>
@@ -366,9 +384,11 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
       {kind === "standard" ? (
         <section className="space-y-4">
           <h2 className="text-lg font-semibold">Value and trading methods</h2>
+          {bulkItems.length === 0 && (
           <Field label="Your suggested value (₹)" hint="Your own opinion of what it is worth. It is shown as the owner's suggested value, not as a verified price.">
             <Input inputMode="numeric" value={value} onChange={(event) => setValue(event.target.value.replace(/[^\d.]/g, ""))} required placeholder="0" />
           </Field>
+          )}
           <fieldset className="space-y-2">
             <legend className="text-sm font-semibold">Trading methods you accept</legend>
             {METHODS.map((method) => (
