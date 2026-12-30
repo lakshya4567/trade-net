@@ -311,13 +311,19 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
 
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Details</h2>
+        {bulkItems.length === 0 && (
+          <>
         <Field label="Title">
           <Input value={title} onChange={(event) => setTitle(event.target.value)} required={bulkItems.length === 0} minLength={3} maxLength={120} placeholder="Sony A7 III with 35mm lens" />
         </Field>
         <Field label="Description">
           <Textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={5} maxLength={5000} placeholder="Condition, age, what is included, any faults." />
         </Field>
+          </>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
+          {bulkItems.length === 0 && (
+            <>
           <Field label="Category">
             <Select value={categoryId} onValueChange={(next) => { setCategoryId(next); setSubcategoryId(NONE); }}>
               <SelectTrigger aria-label="Category"><SelectValue /></SelectTrigger>
@@ -338,6 +344,9 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           </Field>
           <Field label="Brand"><Input value={brand} onChange={(event) => setBrand(event.target.value)} maxLength={80} /></Field>
           <Field label="Model"><Input value={model} onChange={(event) => setModel(event.target.value)} maxLength={80} /></Field>
+            </>
+          )}
+
           <Field label="Condition">
             <Select value={condition} onValueChange={(next) => setCondition(CONDITIONS.find((entry) => entry === next) ?? "good")}>
               <SelectTrigger aria-label="Condition"><SelectValue /></SelectTrigger>
