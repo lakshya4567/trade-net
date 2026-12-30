@@ -26,11 +26,12 @@ export type BulkScanItem = {
 };
 type Props = { categories: Category[]; onConfirm: (items: BulkScanItem[]) => void };
 
-const TYPES = ["image/jpeg", "image/png", "image/webp"];
+const TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+const isPhotoType = (type: string): type is (typeof TYPES)[number] => TYPES.some((allowed) => allowed === type);
 const readDataUrl = (file: File) => new Promise<string>((resolve, reject) => {
   const reader = new FileReader();
-  reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read photo."));
-  reader.onerror = () => reject(new Error("Could not read photo."));
+  reader.addEventListener("load", () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read photo.")));
+  reader.addEventListener("error", () => reject(new Error("Could not read photo.")));
   reader.readAsDataURL(file);
 });
 const cropItem = async (source: File, item: DetectedItem, index: number): Promise<File> => {
@@ -62,7 +63,7 @@ export function BulkListingScanner({ categories, onConfirm }: Props) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (!TYPES.includes(file.type) || file.size > 5 * 1024 * 1024) {
+    if (!isPhotoType(file.type) || file.size > 5 * 1024 * 1024) {
       toast.error("Choose one JPEG, PNG or WebP group photo up to 5 MB.");
       return;
     }
@@ -74,7 +75,7 @@ export function BulkListingScanner({ categories, onConfirm }: Props) {
       const result = await scanBulkListingPhoto({
         data: {
           imageBase64: dataUrl.slice(dataUrl.indexOf(",") + 1),
-          mimeType: file.type as "image/jpeg" | "image/png" | "image/webp",
+          mimeType: file.type,
           categories: categories.map((category) => category.name),
         },
       });
