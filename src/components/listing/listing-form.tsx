@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ImagePlus, X } from "lucide-react";
 import { AiListingHelper } from "@/components/listing/ai-listing-helper";
+import { BulkListingScanner, type BulkScanItem } from "@/components/listing/bulk-listing-scanner";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -65,6 +66,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
   const [kept, setKept] = useState(existingImages);
   const [files, setFiles] = useState<{ file: File; preview: string }[]>([]);
   const [busy, setBusy] = useState(false);
+  const [bulkItems, setBulkItems] = useState<(BulkScanItem & { preview: string; categoryId: string })[]>([]);
 
   const parents = categories.filter((category) => category.parent_id === null);
   const children = categories.filter((category) => category.parent_id === categoryId);
@@ -90,6 +92,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
     event.preventDefault();
     const auction = kind === "auction";
     if (!auction && !Object.values(methods).some(Boolean)) { toast.error("Choose at least one trading method."); return; }
+    if (bulkItems.length > 0 && (editing || auction)) { toast.error("Bulk scan is available for new standard listings only."); return; }
     setBusy(true);
     try {
       const shared = {
@@ -111,6 +114,43 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
         preferred_items: preferred.trim() || null,
         cash_adjustment: cashAdjustment,
       };
+      if (!existing && bulkItems.length > 0) {
+        const ends = new Date(Date.now() + Number(days) * 86400000).toISOString();
+        const rows = bulkItems.map((item) => ({
+          ...shared,
+          title: item.title.trim(),
+          description: item.description.trim(),
+          category_id: item.categoryId === NONE ? null : item.categoryId,
+          subcategory_id: null,
+          brand: item.brand?.trim() || null,
+          model: item.model?.trim() || null,
+          quantity: 1,
+          owner_id: userId,
+          kind: "standard" as const,
+          expires_at: ends,
+        }));
+        const { data: created, error: createError } = await supabase.from("listings").insert(rows).select("id");
+        if (createError) throw createError;
+        const uploaded: { listing_id: string; path: string; sort_order: number }[] = [];
+        try {
+          for (const [index, item] of bulkItems.entries()) {
+            const path = `${userId}/${crypto.randomUUID()}.jpg`;
+            const { error } = await supabase.storage.from("listing-images").upload(path, item.file, { contentType: "image/jpeg" });
+            if (error) throw error;
+            uploaded.push({ listing_id: created[index].id, path, sort_order: 0 });
+          }
+          const { error } = await supabase.from("listing_images").insert(uploaded);
+          if (error) throw error;
+        } catch (error) {
+          const paths = uploaded.map((entry) => entry.path);
+          if (paths.length) await supabase.storage.from("listing-images").remove(paths);
+          await supabase.from("listings").delete().in("id", created.map((entry) => entry.id));
+          throw error;
+        }
+        toast.success(`${created.length} separate listings published.`);
+        onSaved(created[0].id);
+        return;
+      }
       let listingId: string;
       if (existing) {
         const { error } = await supabase
@@ -231,7 +271,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Details</h2>
         <Field label="Title">
-          <Input value={title} onChange={(event) => setTitle(event.target.value)} required minLength={3} maxLength={120} placeholder="Sony A7 III with 35mm lens" />
+          <Input value={title} onChange={(event) => setTitle(event.target.value)} required={bulkItems.length === 0} minLength={3} maxLength={120} placeholder="Sony A7 III with 35mm lens" />
         </Field>
         <Field label="Description">
           <Textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={5} maxLength={5000} placeholder="Condition, age, what is included, any faults." />
