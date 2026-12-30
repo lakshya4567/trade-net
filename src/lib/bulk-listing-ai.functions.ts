@@ -64,7 +64,7 @@ The box is a tight normalized bounding rectangle around the item in the ORIGINAL
 
     let raw: unknown;
     try {
-      raw = JSON.parse(responseText.replace(/^\`\`\`(?:json)?\\s*/i, "").replace(/\\s*\`\`\`$/, ""));
+      raw = JSON.parse(responseText.replace(/^\x60{3}(?:json)?\s*/i, "").replace(/\s*\x60{3}$/, ""));
     } catch {
       throw new Error("AI returned an unreadable scan. Please try again.");
     }
