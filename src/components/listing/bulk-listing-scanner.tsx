@@ -16,6 +16,7 @@ type DetectedItem = {
 };
 export type BulkScanItem = {
   file: File;
+  preview: string;
   title: string;
   description: string;
   category: string | null;
@@ -83,6 +84,7 @@ export function BulkListingScanner({ categories, onConfirm }: Props) {
       }
       const prepared = await Promise.all(result.items.map(async (item: DetectedItem, index: number) => ({
         file: await cropItem(file, item, index),
+        preview: "",
         title: item.title,
         description: item.description,
         category: item.category ?? null,
@@ -90,7 +92,8 @@ export function BulkListingScanner({ categories, onConfirm }: Props) {
         model: item.model ?? null,
         missingDetails: item.missingDetails,
       })));
-      setItems(prepared);
+      const withPreviews = prepared.map((item) => ({ ...item, preview: URL.createObjectURL(item.file) }));
+      setItems(withPreviews);
       setSelected(prepared.map(() => true));
       setSourcePreview(URL.createObjectURL(file));
       toast.success(`Detected ${prepared.length} separate item(s). Review each crop before confirming.`);
@@ -123,7 +126,7 @@ export function BulkListingScanner({ categories, onConfirm }: Props) {
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {items.map((item, index) => (
               <label key={item.file.name} className="flex cursor-pointer gap-3 rounded-xl border border-border bg-background p-3">
-                <img src={URL.createObjectURL(item.file)} alt="" className="size-20 shrink-0 rounded-lg bg-muted object-contain" />
+                <img src={item.preview} alt="" className="size-20 shrink-0 rounded-lg bg-muted object-contain" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
                     <input type="checkbox" checked={selected[index] ?? false} onChange={(event) => setSelected((current) => current.map((value, i) => i === index ? event.target.checked : value))} className="accent-primary" />
