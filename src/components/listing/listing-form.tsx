@@ -256,8 +256,8 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           ) : null}
         </div>
         <p className="text-sm text-muted-foreground">Up to {MAX_PHOTOS} photos, JPEG, PNG or WebP, 5 MB each. The first photo is the cover.</p>
-        {!editing ? (
-          {kind === "standard" && <BulkListingScanner
+        {!editing && kind === "standard" ? (
+          <BulkListingScanner
             categories={parents}
             onConfirm={(items) => {
               setBulkItems((current) => [...current, ...items.map((item) => ({
