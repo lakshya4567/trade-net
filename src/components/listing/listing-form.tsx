@@ -94,6 +94,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
     if (!auction && !Object.values(methods).some(Boolean)) { toast.error("Choose at least one trading method."); return; }
     if (bulkItems.length > 0 && (editing || auction)) { toast.error("Bulk scan is available for new standard listings only."); return; }
     if (bulkItems.some((item) => item.title.trim().length < 3)) { toast.error("Every bulk item needs a title of at least 3 characters."); return; }
+    if (bulkItems.some((item) => item.categoryId === NONE)) { toast.error("Choose a category for every bulk item."); return; }
     if (bulkItems.some((item) => !Number.isFinite(Number(item.suggestedValue)) || Number(item.suggestedValue) <= 0)) { toast.error("Enter a suggested value greater than ₹0 for every bulk item."); return; }
     setBusy(true);
     try {
@@ -305,6 +306,10 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
                   <Input aria-label={`Item ${index + 1} title`} value={item.title} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, title: event.target.value } : entry))} maxLength={120} />
                   <Textarea aria-label={`Item ${index + 1} description`} value={item.description} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, description: event.target.value } : entry))} rows={2} maxLength={1200} />
                   <div className="grid gap-2 sm:grid-cols-2">
+                    <Input aria-label={`Item ${index + 1} brand`} placeholder="Brand (optional)" value={item.brand ?? ""} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, brand: event.target.value } : entry))} />
+                    <Input aria-label={`Item ${index + 1} model`} placeholder="Model (optional)" value={item.model ?? ""} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, model: event.target.value } : entry))} />
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-2">
                     <Input aria-label={`Item ${index + 1} suggested value in rupees`} inputMode="numeric" placeholder="Suggested value (₹)" value={item.suggestedValue} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, suggestedValue: event.target.value.replace(/[^\d.]/g, "") } : entry))} />
                     <Select value={item.condition} onValueChange={(next) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, condition: CONDITIONS.find((value) => value === next) ?? "good" } : entry))}>
                       <SelectTrigger aria-label={`Item ${index + 1} condition`}><SelectValue /></SelectTrigger>
@@ -373,9 +378,11 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
             </Select>
           </Field>
           )}
+          {bulkItems.length === 0 && (
           <Field label="Quantity" hint="Use more than 1 for a bulk lot traded together.">
             <Input inputMode="numeric" value={quantity} onChange={(event) => setQuantity(event.target.value.replace(/\D/g, ""))} required />
           </Field>
+          )}
           <Field label="City"><Input value={city} onChange={(event) => setCity(event.target.value)} maxLength={80} /></Field>
           <Field label="State"><Input value={state} onChange={(event) => setState(event.target.value)} maxLength={80} /></Field>
         </div>
