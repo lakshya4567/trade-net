@@ -246,6 +246,18 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           ) : null}
         </div>
         <p className="text-sm text-muted-foreground">Up to {MAX_PHOTOS} photos, JPEG, PNG or WebP, 5 MB each. The first photo is the cover.</p>
+        {!editing ? (
+          <BulkListingScanner
+            categories={parents}
+            onConfirm={(items) => {
+              setBulkItems((current) => [...current, ...items.map((item) => ({
+                ...item,
+                categoryId: parents.find((entry) => entry.name.toLowerCase() === item.category?.toLowerCase())?.id ?? NONE,
+              }))]);
+              toast.success(`${items.length} item(s) added to your bulk listing queue.`);
+            }}
+          />
+        ) : null}
         {!editing && kept.length + files.length < MAX_PHOTOS ? (
           <AiListingHelper
             categories={parents}
@@ -267,6 +279,33 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
           />
         ) : null}
       </section>
+
+      {bulkItems.length > 0 && (
+        <section className="space-y-4 rounded-2xl border border-primary/30 bg-primary/[0.04] p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div><h2 className="font-semibold">Bulk listing workspace</h2><p className="text-sm text-muted-foreground">{bulkItems.length} separate item(s) ready for review. Each will become its own listing.</p></div>
+            <Button type="button" size="sm" variant="outline" onClick={() => setBulkItems([])}>Clear all</Button>
+          </div>
+          <div className="space-y-3">
+            {bulkItems.map((item, index) => (
+              <div key={item.preview} className="grid gap-3 rounded-xl border border-border bg-background/70 p-3 sm:grid-cols-[104px_1fr_auto]">
+                <img src={item.preview} alt="" className="h-24 w-full rounded-lg bg-muted object-contain sm:w-24" />
+                <div className="min-w-0 space-y-2">
+                  <Input aria-label={`Item ${index + 1} title`} value={item.title} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, title: event.target.value } : entry))} maxLength={120} />
+                  <Textarea aria-label={`Item ${index + 1} description`} value={item.description} onChange={(event) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, description: event.target.value } : entry))} rows={2} maxLength={1200} />
+                  <Select value={item.categoryId} onValueChange={(next) => setBulkItems((current) => current.map((entry, i) => i === index ? { ...entry, categoryId: next } : entry))}>
+                    <SelectTrigger aria-label={`Item ${index + 1} category`}><SelectValue /></SelectTrigger>
+                    <SelectContent><SelectItem value={NONE}>Choose category</SelectItem>{parents.map((entry) => <SelectItem key={entry.id} value={entry.id}>{entry.name}</SelectItem>)}</SelectContent>
+                  </Select>
+                  {item.missingDetails.length > 0 && <p className="text-xs text-amber-600">Please verify: {item.missingDetails.join(" · ")}</p>}
+                </div>
+                <Button type="button" size="icon" variant="ghost" aria-label={`Remove ${item.title}`} onClick={() => setBulkItems((current) => current.filter((_, i) => i !== index))}><X className="size-4" /></Button>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">Each item gets its own listing and cropped cover photo. Set the shared condition, value, location and trading methods below. Review every crop and category before publishing.</p>
+        </section>
+      )}
 
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Details</h2>
@@ -384,7 +423,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
       </div>
 
       <Button type="submit" size="xl" disabled={busy}>
-        {busy ? "Saving…" : editing ? "Save changes" : kind === "auction" ? "Start auction" : "Publish listing"}
+        {busy ? "Saving…" : bulkItems.length > 0 ? `Publish ${bulkItems.length} separate listings` : editing ? "Save changes" : kind === "auction" ? "Start auction" : "Publish listing"}
       </Button>
     </form>
   );
