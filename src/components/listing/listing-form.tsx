@@ -158,7 +158,7 @@ export function ListingForm({ userId, existing, existingImages = [], onSaved }: 
         toast.success(`${created.length} separate listings published.`);
         const firstCreated = created[0];
         if (!firstCreated) throw new Error("Your bulk listings were saved, but no listing ID was returned.");
-        onSaved(firstCreated.id);
+        onSaved("bulk");
         return;
       }
       let listingId: string;
