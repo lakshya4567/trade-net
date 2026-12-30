@@ -49,7 +49,13 @@ function SellPage() {
     },
   });
 
-  const done = (id: string) => void navigate({ to: "/listing/$id", params: { id } });
+  const done = (id: string) => {
+    if (id === "bulk") {
+      void navigate({ to: "/dashboard/listings" });
+      return;
+    }
+    void navigate({ to: "/listing/$id", params: { id } });
+  };
 
   if (edit && existing.isPending) return <PageShell><p className="text-muted-foreground">Loading your listing…</p></PageShell>;
   if (edit && !existing.data) {
