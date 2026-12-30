@@ -23,7 +23,7 @@ const itemSchema = z.object({
   missingDetails: z.array(z.string().max(120)).max(6).default([]),
 });
 
-const outputSchema = z.object({ items: z.array(itemSchema).max(12) });
+const outputSchema = z.object({ items: z.array(z.unknown()).max(12) });
 const geminiResponseSchema = z.object({
   candidates: z.array(z.object({
     content: z.object({ parts: z.array(z.object({ text: z.string().optional() })).optional() }).optional(),
@@ -48,7 +48,7 @@ export const scanBulkListingPhoto = createServerFn({ method: "POST" })
 
 Each item must contain title, description, category, brand, model, box, and missingDetails. Use only these categories: ${data.categories.join(", ")}. Use null for uncertain category/brand/model. Do not guess condition, authenticity, accessories, functionality, age or value. State any uncertainty in missingDetails. Description should explain the product, not the photo.
 
-The box is a tight normalized bounding rectangle around the item in the ORIGINAL image: x and y are the top-left coordinates, width and height are dimensions, all from 0 to 1. Keep the full item inside the rectangle, avoid including neighbouring products, and leave a small margin. Do not return an item if it cannot be isolated with a reasonably accurate box. If no suitable products are visible, return {"items":[]}.` },
+The box is REQUIRED for every item and must be exactly {"x":0.1,"y":0.2,"width":0.3,"height":0.4}. All four values are normalized decimals from 0 to 1 relative to the ORIGINAL image. x and y are the top-left corner; width and height are dimensions. Keep the full item inside the rectangle, avoid neighbouring products, and leave a small margin. Never use pixel coordinates, arrays, or alternate property names. If you cannot estimate a reliable box for one object, omit only that object. If no suitable products are visible, return {"items":[]}.` },
               { inline_data: { mime_type: data.mimeType, data: data.imageBase64 } },
             ],
           }],
@@ -82,18 +82,33 @@ The box is a tight normalized bounding rectangle around the item in the ORIGINAL
     }
 
     const parsed = outputSchema.safeParse(raw);
-    if (!parsed.success) {
-      console.error("Gemini bulk scan returned invalid item data:", parsed.error.flatten());
-      throw new Error("AI returned incomplete item boundaries. Try a clearer photo with more space between items.");
-    }
+    if (!parsed.success) throw new Error("AI returned an unexpected item list. Please try again.");
 
-    return {
-      items: parsed.data.items.map((item) => ({
-        ...item,
-        category: data.categories.find((category) => category.toLowerCase() === item.category?.toLowerCase()) ?? null,
-        brand: item.brand?.trim().slice(0, 80) || null,
-        model: item.model?.trim().slice(0, 80) || null,
-        missingDetails: item.missingDetails.map((detail) => detail.trim()).filter(Boolean),
-      })),
-    };
+    // Keep usable detections even when Gemini returns one malformed item.
+    // Small coordinate overshoots are clipped to the image; unusable boxes are skipped.
+    const validItems = parsed.data.items.flatMap((candidate) => {
+      const item = itemSchema.safeParse(candidate);
+      if (!item.success) {
+        console.warn("Skipping one incomplete Gemini bulk-scan item:", item.error.issues.map((issue) => issue.path.join(".")));
+        return [];
+      }
+      const box = item.data.box;
+      const left = Math.max(0, Math.min(1, box.x));
+      const top = Math.max(0, Math.min(1, box.y));
+      const right = Math.max(0, Math.min(1, box.x + box.width));
+      const bottom = Math.max(0, Math.min(1, box.y + box.height));
+      if (right - left < 0.015 || bottom - top < 0.015) return [];
+      return [{
+        ...item.data,
+        box: { x: left, y: top, width: right - left, height: bottom - top },
+        category: data.categories.find((category) => category.toLowerCase() === item.data.category?.toLowerCase()) ?? null,
+        brand: item.data.brand?.trim().slice(0, 80) || null,
+        model: item.data.model?.trim().slice(0, 80) || null,
+        missingDetails: item.data.missingDetails.map((detail) => detail.trim()).filter(Boolean),
+      }];
+    });
+    if (validItems.length === 0 && parsed.data.items.length > 0) {
+      throw new Error("AI couldn't create reliable crop boundaries for these items. Try a photo with the products fully visible and separated.");
+    }
+    return { items: validItems };
   });
