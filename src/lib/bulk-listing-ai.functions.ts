@@ -24,6 +24,11 @@ const itemSchema = z.object({
 });
 
 const outputSchema = z.object({ items: z.array(itemSchema).max(12) });
+const geminiResponseSchema = z.object({
+  candidates: z.array(z.object({
+    content: z.object({ parts: z.array(z.object({ text: z.string().optional() })).optional() }).optional(),
+  })).optional(),
+});
 
 export const scanBulkListingPhoto = createServerFn({ method: "POST" })
   .inputValidator((data) => scanInput.parse(data))
@@ -58,8 +63,10 @@ The box is a tight normalized bounding rectangle around the item in the ORIGINAL
       throw new Error("AI could not scan this photo right now. Please try again.");
     }
 
-    const payload = await response.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
-    const responseText = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("").trim();
+    const rawPayload: unknown = await response.json();
+    const payload = geminiResponseSchema.safeParse(rawPayload);
+    if (!payload.success) throw new Error("AI returned an unexpected response. Please try again.");
+    const responseText = payload.data.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("").trim();
     if (!responseText) throw new Error("AI returned no detected items. Try a clearer group photo.");
 
     let raw: unknown;
