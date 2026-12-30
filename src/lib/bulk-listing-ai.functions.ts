@@ -60,7 +60,12 @@ The box is a tight normalized bounding rectangle around the item in the ORIGINAL
     if (!response.ok) {
       const detail = await response.text();
       console.error("Gemini bulk scan failed:", response.status, detail.slice(0, 500));
-      throw new Error("AI could not scan this photo right now. Please try again.");
+      if (response.status === 400) throw new Error("The scan request was rejected. Try a clearer JPEG, PNG or WebP photo.");
+      if (response.status === 401 || response.status === 403) throw new Error("The Gemini API key is not authorised. Check GEMINI_API_KEY in Vercel.");
+      if (response.status === 404) throw new Error("The configured Gemini model was not found. Check the model name in the server settings.");
+      if (response.status === 429) throw new Error("Gemini's request quota is currently exhausted. Please try again later.");
+      if (response.status >= 500) throw new Error("Google's AI service is temporarily unavailable. Please try again shortly.");
+      throw new Error("The AI scan request failed. Check the server logs for its error details.");
     }
 
     const rawPayload: unknown = await response.json();
