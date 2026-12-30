@@ -28,12 +28,26 @@ type Props = { categories: Category[]; onConfirm: (items: BulkScanItem[]) => voi
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 const isPhotoType = (type: string): type is (typeof TYPES)[number] => TYPES.some((allowed) => allowed === type);
-const readDataUrl = (file: File) => new Promise<string>((resolve, reject) => {
-  const reader = new FileReader();
-  reader.addEventListener("load", () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read photo.")));
-  reader.addEventListener("error", () => reject(new Error("Could not read photo.")));
-  reader.readAsDataURL(file);
-});
+const prepareScanImage = async (file: File): Promise<{ imageBase64: string; mimeType: "image/jpeg" }> => {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) { bitmap.close(); throw new Error("Could not prepare this photo. Please try another image."); }
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((value) => value ? resolve(value) : reject(new Error("Could not compress this photo.")), "image/jpeg", 0.82));
+  if (blob.size > 3 * 1024 * 1024) throw new Error("This photo is still too large after compression. Try a smaller image.");
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read compressed photo.")));
+    reader.addEventListener("error", () => reject(new Error("Could not read compressed photo.")));
+    reader.readAsDataURL(blob);
+  });
+  return { imageBase64: dataUrl.slice(dataUrl.indexOf(",") + 1), mimeType: "image/jpeg" };
+};
 const cropItem = async (source: File, item: DetectedItem, index: number): Promise<File> => {
   const bitmap = await createImageBitmap(source);
   const padX = item.box.width * 0.07;
@@ -71,11 +85,10 @@ export function BulkListingScanner({ categories, onConfirm }: Props) {
     setItems([]);
     setSelected([]);
     try {
-      const dataUrl = await readDataUrl(file);
+      const scanImage = await prepareScanImage(file);
       const result = await scanBulkListingPhoto({
         data: {
-          imageBase64: dataUrl.slice(dataUrl.indexOf(",") + 1),
-          mimeType: file.type,
+          ...scanImage,
           categories: categories.map((category) => category.name),
         },
       });
