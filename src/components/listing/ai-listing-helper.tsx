@@ -1,7 +1,6 @@
 import { useState, type ChangeEvent } from "react";
 import { ImagePlus, LoaderCircle, Sparkles } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { suggestListingDetails } from "@/lib/listing-ai.functions";
 
 type Category = { name: string };
@@ -15,11 +14,12 @@ type Suggestion = {
 };
 type Props = { categories: Category[]; onApply: (file: File, suggestion: Suggestion) => void };
 
-const TYPES = ["image/jpeg", "image/png", "image/webp"];
+const TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+const isPhotoType = (type: string): type is (typeof TYPES)[number] => TYPES.some((allowed) => allowed === type);
 const readImage = (file: File) => new Promise<string>((resolve, reject) => {
   const reader = new FileReader();
-  reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read photo."));
-  reader.onerror = () => reject(new Error("Could not read photo."));
+  reader.addEventListener("load", () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Could not read photo.")));
+  reader.addEventListener("error", () => reject(new Error("Could not read photo.")));
   reader.readAsDataURL(file);
 });
 
@@ -30,7 +30,7 @@ export function AiListingHelper({ categories, onApply }: Props) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (!TYPES.includes(file.type) || file.size > 5 * 1024 * 1024) {
+    if (!isPhotoType(file.type) || file.size > 5 * 1024 * 1024) {
       toast.error("Use one JPEG, PNG or WebP photo up to 5 MB.");
       return;
     }
@@ -40,7 +40,7 @@ export function AiListingHelper({ categories, onApply }: Props) {
       const suggestion = await suggestListingDetails({
         data: {
           imageBase64: dataUrl.slice(dataUrl.indexOf(",") + 1),
-          mimeType: file.type as "image/jpeg" | "image/png" | "image/webp",
+          mimeType: file.type,
           categories: categories.map((category) => category.name),
         },
       });
