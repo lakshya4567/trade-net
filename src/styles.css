@@ -484,3 +484,86 @@ html[data-theme="sky"] .tradenet-logo .logo-mark-bg { fill: #0F172A; stroke: #0F
 html[data-theme="sky"] .tradenet-logo .logo-mark-line { stroke: #38BDF8; }
 html[data-theme="sky"] .tradenet-logo .logo-word { color: #0F172A; }
 html[data-theme="sky"] .tradenet-logo .logo-accent { color: #0284C7; }
+
+
+/* Carbon Copper — warm graphite, brushed copper and soft ivory. */
+html[data-theme="copper"] {
+  color-scheme: dark;
+  --background: oklch(0.145 0.012 55);
+  --foreground: oklch(0.965 0.012 75);
+  --card: oklch(0.205 0.014 55);
+  --card-foreground: oklch(0.965 0.012 75);
+  --popover: oklch(0.19 0.014 55);
+  --popover-foreground: oklch(0.965 0.012 75);
+  --primary: oklch(0.72 0.115 55);
+  --primary-foreground: oklch(0.17 0.018 50);
+  --gold: oklch(0.78 0.105 68);
+  --secondary: oklch(0.255 0.016 55);
+  --secondary-foreground: oklch(0.95 0.012 75);
+  --muted: oklch(0.235 0.014 55);
+  --muted-foreground: oklch(0.82 0.018 70);
+  --accent: oklch(0.29 0.025 55);
+  --accent-foreground: oklch(0.97 0.01 75);
+  --destructive: oklch(0.66 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.76 0.13 150);
+  --border: oklch(0.88 0.025 70 / 14%);
+  --input: oklch(0.88 0.025 70 / 22%);
+  --ring: oklch(0.72 0.115 55);
+  --chart-1: oklch(0.72 0.115 55);
+  --chart-2: oklch(0.78 0.105 68);
+  --chart-3: oklch(0.7 0.07 35);
+  --chart-4: oklch(0.62 0.035 75);
+  --chart-5: oklch(0.52 0.025 55);
+  --sidebar: oklch(0.17 0.014 55);
+  --sidebar-foreground: oklch(0.965 0.012 75);
+  --sidebar-primary: oklch(0.72 0.115 55);
+  --sidebar-primary-foreground: oklch(0.17 0.018 50);
+  --sidebar-accent: oklch(0.255 0.016 55);
+  --sidebar-accent-foreground: oklch(0.965 0.012 75);
+  --sidebar-border: oklch(0.88 0.025 70 / 14%);
+  --sidebar-ring: oklch(0.72 0.115 55);
+  --glow: 0 0 0 1px oklch(0.72 0.115 55 / 25%), 0 22px 60px -28px oklch(0.55 0.12 50 / 38%);
+  --depth: 0 30px 80px -42px oklch(0.02 0.008 55 / 96%);
+}
+html[data-theme="copper"] body {
+  background-image:
+    radial-gradient(60rem 36rem at 92% -14rem, oklch(0.68 0.13 55 / 15%), transparent 68%),
+    radial-gradient(42rem 30rem at -14rem 42%, oklch(0.48 0.055 35 / 10%), transparent 70%);
+}
+html[data-theme="copper"] .glass {
+  background: linear-gradient(145deg, oklch(0.96 0.012 75 / 12%), oklch(0.96 0.012 75 / 6%));
+  color: var(--foreground);
+  border-color: oklch(0.9 0.035 65 / 19%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 oklch(0.96 0.012 75 / 12%), 0 24px 70px -42px oklch(0.02 0.008 55 / 96%);
+}
+html[data-theme="copper"] .glass-solid {
+  background: oklch(0.225 0.016 55 / 98%);
+  border-color: oklch(0.9 0.035 65 / 18%);
+  color: var(--foreground);
+}
+html[data-theme="copper"] .text-muted-foreground { color: #DCCFC5; opacity: 1; }
+html[data-theme="copper"] button.bg-primary,
+html[data-theme="copper"] a.bg-primary,
+html[data-theme="copper"] .bg-primary {
+  background-color: #D58A55;
+  color: #21150F;
+}
+html[data-theme="copper"] button.bg-primary:hover,
+html[data-theme="copper"] a.bg-primary:hover { background-color: #E5A477; }
+html[data-theme="copper"] .glass-sheen::after {
+  background: linear-gradient(135deg, oklch(0.96 0.012 75 / 9%), transparent 44%, oklch(0.72 0.115 55 / 6%));
+}
+html[data-theme="copper"] .lift:hover {
+  border-color: oklch(0.72 0.115 55 / 48%);
+  box-shadow: 0 24px 70px -38px oklch(0.55 0.12 50 / 38%);
+}
+html[data-theme="copper"] input,
+html[data-theme="copper"] textarea,
+html[data-theme="copper"] [role="combobox"] { color: var(--foreground); }
+html[data-theme="copper"] input::placeholder,
+html[data-theme="copper"] textarea::placeholder { color: #CDBDB1; opacity: 1; }
+html[data-theme="copper"] .tradenet-logo .logo-word { color: #FFF8F1; }
+html[data-theme="copper"] .tradenet-logo .logo-accent { color: #E5A477; }
