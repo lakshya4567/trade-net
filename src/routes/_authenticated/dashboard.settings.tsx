@@ -179,6 +179,15 @@ function Settings() {
             <span className="block font-semibold">Emerald Noir</span>
             <span className="mt-1 block text-sm text-muted-foreground">Deep forest, jade green and soft platinum</span>
             <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "emerald" ? "✓ Currently active" : "Switch to Emerald Noir"}</span>
+          <button type="button" onClick={() => setTheme("copper")} aria-pressed={theme === "copper"} className={`group rounded-2xl border p-4 text-left transition-all ${theme === "copper" ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}>
+            <span className="mb-3 flex h-20 overflow-hidden rounded-xl border border-white/10">
+              <span className="w-2/3 bg-[#171412]" />
+              <span className="flex-1 bg-[#D58A55]" />
+            </span>
+            <span className="block font-semibold">Carbon Copper</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Warm carbon, brushed copper and ivory</span>
+            <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">{theme === "copper" ? "✓ Currently active" : "Switch to Carbon Copper"}</span>
+          </button>
           </button>
         </div>
       </section>
